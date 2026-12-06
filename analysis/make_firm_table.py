@@ -44,7 +44,7 @@ def _overlap_clause() -> str:
     # the exceptions are named in the appendix, which has room for the definition too
     return (f"Of the {o['n_comparisons']} line-by-tier cells, {o['overlap_iqr']} have a draw "
             r"interval intersecting the interquartile range of the real firms in that tier "
-            r"(Appendix~\ref{app:robust}).")
+            r"(Section~\ref{app:robust}).")
 
 
 def main() -> int:

@@ -10,12 +10,16 @@ EL's Guide for Authors sets caps the earlier target did not have to meet:
   highlights   3-5 bullets  each a maximum of 85 characters including spaces
 
 The 2,000-word rule names only references as excluded, so this script reports TWO
-totals: a `strict` figure that counts everything but references, and the `main-text`
-figure on the same convention the earlier gate used (excluding abstract, keywords,
-highlights, tables, figures, captions, declarations and appendices). The main-text
-figure is the one the cap is checked against, matching how letters are counted in
-practice; the strict figure is printed so the margin under a harsher reading is
-visible rather than assumed.
+totals: a `strict` figure that counts everything in the manuscript but the references,
+and the `main-text` figure (excluding abstract, keywords, highlights, tables, figures,
+captions and declarations). The cap is checked against main text; the strict figure is
+printed so the margin under a harsher reading is visible rather than assumed.
+
+Because EL names no exclusion beyond references, an appendix would count against the
+cap. The additional analyses and the experimental prompts are therefore a separate
+supplementary document, which EL invites and does not cap. Its length is reported here
+so that moving text into it to buy main-text margin stays visible rather than silent --
+the word total of the two documents together is printed alongside.
 
 Counting method is inherited deliberately from paper/tools/wordcount.py: texcount on
 a stripped copy, plus 3.5 words per citation command, because texcount scores
@@ -107,6 +111,25 @@ def main() -> int:
 
     strict_total, _, _ = _count(strict_body, tc)
     print(f"  (strict, everything but references: {strict_total} -- reported, not gated)")
+
+    # Not capped by EL, but reported: text moved here still has to be read, and a
+    # main-text figure that only falls because prose was shifted into an uncounted file
+    # should be visible as exactly that.
+    supp = SRC.parent / "supplementary.tex"
+    if supp.exists():
+        s_text = supp.read_text()
+        # It is a standalone document, so take what lies between its own \begin and
+        # \end{document}: _count supplies the wrapper, and a nested one breaks texcount.
+        sm = re.search(r'\\begin\{document\}', s_text)
+        s_body = s_text[sm.end():] if sm else s_text
+        s_body = s_body.split("\\end{document}")[0]
+        for pat in EXCLUDE_STRICT:
+            s_body = re.sub(pat, '', s_body, flags=re.S)
+        s_total, _, _ = _count(s_body, tc)
+        print(f"  supplement            : {s_total}  (not capped by EL)")
+        print(f"  (both documents together: {strict_total + s_total})")
+    else:
+        print("  supplement            : supplementary.tex absent")
 
     am = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', src, flags=re.S)
     if am is None:

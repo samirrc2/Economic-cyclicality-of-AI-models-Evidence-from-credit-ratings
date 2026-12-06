@@ -1,4 +1,4 @@
-"""Bind EVERY numeric literal in EL's manuscript to a frozen artifact, or exempt it.
+"""Bind EVERY numeric literal in EL's manuscript and supplement to an artifact, or exempt it.
 
 Replaces the earlier check_numbers_match.py, whose premise stopped being true. That tool
 checked EL's literals against paper/src/manuscript.tex, on the assumption that EL was a
@@ -30,7 +30,12 @@ from pathlib import Path
 
 EL = Path(__file__).resolve().parent.parent
 ROOT = EL.parent
-MS = EL / "src" / "manuscript.tex"
+# Both documents are scanned as one body. The additional analyses moved out of the
+# manuscript into the supplement to stay under EL's word cap, and when they did, 28 of
+# the anchors below stopped matching -- the numbers were still printed, just in the other
+# file. Binding has to follow the text across that boundary or a move silently drops
+# numbers out of coverage, which is the failure this gate exists to prevent.
+DOCS = [EL / "src" / "manuscript.tex", EL / "src" / "supplementary.tex"]
 
 
 def load(rel, base=ROOT):
@@ -201,8 +206,16 @@ def main() -> int:
         (r"0\.18 to 0\.78|0\.18-0\.78", "highlights, rounded to the bound literals"),
     ]
 
-    body = "\n".join(l for l in MS.read_text().split("\n")
-                     if not l.lstrip().startswith("%"))
+    parts = []
+    for d in DOCS:
+        if not d.exists():
+            print(f"  [bind] {d.name} missing -- cannot bind the numbers it carries")
+            return 1
+        parts.append("\n".join(l for l in d.read_text().split("\n")
+                               if not l.lstrip().startswith("%")))
+    # A separator no anchor can span, so a rule cannot match across the file boundary
+    # and appear to be satisfied by text in the other document.
+    body = "\n@@DOCUMENT BOUNDARY@@\n".join(parts)
     flat = re.sub(r"\s+", " ", body).replace("{,}", "")
 
     fails, claimed = [], set()

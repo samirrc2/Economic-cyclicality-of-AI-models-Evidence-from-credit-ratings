@@ -3,7 +3,8 @@
 #
 #   bash EL/tools/build.sh
 #
-# Writes to EL/out/: manuscript.pdf, title_page.pdf, highlights.pdf, cover_letter.pdf.
+# Writes to EL/out/: manuscript.pdf, supplementary.pdf, title_page.pdf, highlights.pdf,
+# cover_letter.pdf.
 # Sources stay in EL/src/ -- same split as paper/src and paper/out.
 #
 # Exits non-zero if the EL caps are breached (2,000 words main text, 100-word abstract,
@@ -36,12 +37,17 @@ echo "[el] tables and figures"
 "$PY_BIN" "$EL/analysis/make_el_tables.py"  | sed "s/^/  /"
 "$PY_BIN" "$EL/analysis/make_el_figures.py" | sed "s/^/  /"
 
-echo "[el] manuscript"
 cd "$SRC"
-pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex >/dev/null
-bibtex manuscript >/dev/null || true
-pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex >/dev/null
-pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex >/dev/null
+# Both cite, so both need the bibtex pass; three runs settle the reference list and the
+# cross-references. The supplement carries the additional analyses and the prompts,
+# which are not an appendix of the manuscript -- see the header of supplementary.tex.
+for f in manuscript supplementary; do
+  echo "[el] $f"
+  pdflatex -interaction=nonstopmode -halt-on-error "$f.tex" >/dev/null
+  bibtex "$f" >/dev/null || true
+  pdflatex -interaction=nonstopmode -halt-on-error "$f.tex" >/dev/null
+  pdflatex -interaction=nonstopmode -halt-on-error "$f.tex" >/dev/null
+done
 
 for f in title_page highlights_doc cover_letter; do
   [ -f "$SRC/$f.tex" ] || continue
@@ -67,6 +73,8 @@ echo "[el] editable highlights (EL requires an editable file, not a PDF)"
 "$PY_BIN" "$EL/tools/make_highlights_docx.py"
 
 echo "[el] compliance gate"
+echo "[el] title consistency (every copy must match the manuscript)"
+"$PY_BIN" "$EL/tools/check_title.py"
 "$PY_BIN" "$EL/tools/wordcount.py"
 echo "[el] number binding"
 "$PY_BIN" "$EL/tools/bind_numbers.py"

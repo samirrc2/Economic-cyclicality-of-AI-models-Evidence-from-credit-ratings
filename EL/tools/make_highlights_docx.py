@@ -21,7 +21,21 @@ from pathlib import Path
 EL = Path(__file__).resolve().parent.parent
 SRC = EL / "src" / "highlights.tex"
 OUT = EL / "out" / "highlights.docx"
-TITLE = "Does AI rate through the cycle? Procyclicality in credit assessment"
+MANUSCRIPT = EL / "src" / "manuscript.tex"
+
+
+def title() -> str:
+    """Read the title out of the manuscript rather than restating it here.
+
+    A title typed into this script is a hand-maintained duplicate of one the
+    manuscript already carries, and it drifted exactly that way: the paper was
+    retitled and the .docx kept shipping the superseded title, which no gate
+    could see because nothing compared the two.
+    """
+    m = re.search(r"\\title\{(.+?)\}\s*$", MANUSCRIPT.read_text(), re.M)
+    if not m:
+        raise SystemExit(f"  [highlights] no \\title{{...}} in {MANUSCRIPT}")
+    return clean(m.group(1))
 
 
 def clean(x: str) -> str:
@@ -43,7 +57,7 @@ def main() -> int:
         print("  [highlights] no \\item bullets found"); return 1
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    md = f"# Highlights\n\n{TITLE}\n\n" + "\n".join(f"- {b}" for b in bullets) + "\n"
+    md = f"# Highlights\n\n{title()}\n\n" + "\n".join(f"- {b}" for b in bullets) + "\n"
     tmp = Path("/tmp/_el_highlights.md")
     tmp.write_text(md)
     subprocess.run(["pandoc", str(tmp), "-o", str(OUT)], check=True)

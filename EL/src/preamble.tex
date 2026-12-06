@@ -1,0 +1,37 @@
+%% Preamble shared by manuscript.tex and supplementary.tex.
+%%
+%% Both documents declare the same class and options, so the two must not drift: the
+%% appendix tables moved into the supplement and are still measured against a 468pt text
+%% block by tools/check_layout.py. Keeping one preamble is what makes that measurement
+%% apply to both documents rather than only to the one it was written for.
+\usepackage[T1]{fontenc} % scalable Type-1 fonts (fixes Type-3/ligature extraction)
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+% \eqref for the ASRF equation. cas-sc pulls amsmath in for the earlier build; elsarticle
+% does not, so the EL cut has to ask for it explicitly.
+\usepackage{amsmath}
+
+% The 2026 press-release URLs are 100+ characters of hyphen-joined words and ran 171pt
+% and 261pt into the margin under url's default break set.
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do.\do_\do?\do\&\do\=\do\#\do:\do\~\do\%}
+\Urlmuskip=0mu plus 3mu\relax
+\setlength{\emergencystretch}{3em}
+
+% Tables are copies and must not be edited; padding is set from outside instead.
+\setlength{\tabcolsep}{4pt}
+% 3p sets belowcaptionskip to 0pt, which puts the tabular's \toprule hard against the
+% caption's last line, where it reads as an underline. Table notes now sit below the
+% body (Elsevier's rule), so both gaps need room.
+\setlength{\abovecaptionskip}{10pt}
+\setlength{\belowcaptionskip}{7pt}
+
+
+\usepackage{listings}
+\lstset{breaklines=true,breakatwhitespace=false,basicstyle=\ttfamily\scriptsize,
+ columns=fullflexible,frame=none,xleftmargin=0pt,upquote=true,
+ showstringspaces=false,breakindent=0pt,postbreak=}
+
+\graphicspath{{figures/}}

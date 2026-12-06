@@ -126,6 +126,8 @@ captures and `claims_revision.json` read-only and writes nothing outside its own
 |------|------|
 | [`EL/src/manuscript.tex`](EL/src/manuscript.tex) | Elsevier `elsarticle` letter (source) |
 | [`EL/out/manuscript.pdf`](EL/out/manuscript.pdf) | Typeset reading PDF |
+| [`EL/src/supplementary.tex`](EL/src/supplementary.tex) | Supplementary material: the additional analyses and the experimental prompts. A separate document rather than an appendix, because EL's 2,000-word cap excludes references and nothing else |
+| [`EL/out/supplementary.pdf`](EL/out/supplementary.pdf) | Typeset supplement |
 | [`EL/out/highlights.docx`](EL/out/highlights.docx) | Highlights, the editable file EL requires |
 | [`EL/out/title_page.pdf`](EL/out/title_page.pdf) | Separate title page |
 | [`EL/src/refs.bib`](EL/src/refs.bib) | bibliography |

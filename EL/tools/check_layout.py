@@ -32,7 +32,10 @@ from pathlib import Path
 
 EL = Path(__file__).resolve().parent.parent
 SRC = EL / "src"
-LOG = EL / "out" / "manuscript.log"
+# Both documents are scanned. The appendix tables moved into the supplement, so a log
+# scan that read only manuscript.log would report "overfull boxes: 0" while four tables
+# it no longer looks at could be running into the margin.
+LOGS = [EL / "out" / "manuscript.log", EL / "out" / "supplementary.log"]
 MANUSCRIPT = SRC / "manuscript.tex"
 TABLES = ("table0_firm_profiles", "table1_per_model",
           "table2_instruction_gradient", "table3_robustness",
@@ -43,8 +46,26 @@ TABLES = ("table0_firm_profiles", "table1_per_model",
 MIN_SLACK_PT = 5.0
 
 
+def source() -> str:
+    """The manuscript with \\input{preamble} expanded.
+
+    The probe reconstructs the document's own settings in a throwaway file, so it has to
+    see the settings wherever they are declared. \\tabcolsep moved into the shared
+    preamble when the supplement started using it, and the probe -- still reading only
+    manuscript.tex -- silently fell back to the class default of 6pt and reported two
+    tables overflowing by 4pt that TeX's own log said were fine.
+    """
+    text = MANUSCRIPT.read_text()
+    inc = SRC / "preamble.tex"
+    if "\\input{preamble}" in text:
+        if not inc.exists():
+            raise RuntimeError("manuscript inputs preamble.tex, which is missing")
+        text = text.replace("\\input{preamble}", inc.read_text())
+    return text
+
+
 def class_options() -> str:
-    m = re.search(r'\\documentclass\[([^\]]*)\]\{elsarticle\}', MANUSCRIPT.read_text())
+    m = re.search(r'\\documentclass\[([^\]]*)\]\{elsarticle\}', source())
     if not m:
         raise RuntimeError("could not read \\documentclass options from manuscript.tex")
     # authoryear changes citation rendering, not the measure, and pulls natbib in.
@@ -52,23 +73,27 @@ def class_options() -> str:
 
 
 def scan_log() -> int:
-    if not LOG.exists():
-        print(f"  [layout] {LOG.name} absent -- build first"); return 2
-    text = LOG.read_text(errors="replace")
-    boxes = [(float(s), a, b) for s, a, b in
-             re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in paragraph at lines (\d+)--(\d+)',
-                        text)]
-    boxes += [(float(s), a, b) for s, a, b in
-              re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in alignment at lines (\d+)--(\d+)',
-                         text)]
-    if not boxes:
-        print("  overfull boxes        : 0")
-        return 0
-    boxes.sort(reverse=True)
-    print(f"  overfull boxes        : {len(boxes)}  OVERFLOW")
-    for pt, a, b in boxes:
-        print(f"    {pt:7.1f}pt too wide at lines {a}--{b}")
-    return 1
+    worst = 0
+    for log in LOGS:
+        if not log.exists():
+            print(f"  [layout] {log.name} absent -- build first"); return 2
+        text = log.read_text(errors="replace")
+        boxes = [(float(s), a, b) for s, a, b in
+                 re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in paragraph at lines (\d+)--(\d+)',
+                            text)]
+        boxes += [(float(s), a, b) for s, a, b in
+                  re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in alignment at lines (\d+)--(\d+)',
+                             text)]
+        name = log.stem
+        if not boxes:
+            print(f"  overfull boxes        : 0  ({name})")
+            continue
+        boxes.sort(reverse=True)
+        print(f"  overfull boxes        : {len(boxes)}  OVERFLOW  ({name})")
+        for pt, a, b in boxes:
+            print(f"    {pt:7.1f}pt too wide at lines {a}--{b}")
+        worst = 1
+    return worst
 
 
 def probe_tables() -> int:
@@ -76,7 +101,7 @@ def probe_tables() -> int:
     if pdflatex is None:
         print("  [layout] pdflatex not found"); return 2
     opts = class_options()
-    pre = MANUSCRIPT.read_text()
+    pre = source()
     tabcolsep = re.search(r'\\setlength\{\\tabcolsep\}\{([^}]*)\}', pre)
     tabcolsep = tabcolsep.group(1) if tabcolsep else "6pt"
 

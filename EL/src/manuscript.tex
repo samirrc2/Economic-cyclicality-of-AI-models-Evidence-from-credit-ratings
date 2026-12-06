@@ -1,65 +1,21 @@
-%% Does AI rate through the cycle? -- Economics Letters (Elsevier elsarticle, 3p)
+%% Economic cyclicality of AI models: Evidence from credit ratings
+%% Economics Letters (Elsevier elsarticle, 3p)
 %%
-%% EL submission at the 2,000-word cap, cut from paper/src/manuscript.tex AFTER the earlier
-%% rejection and therefore carrying the warranted-sensitivity benchmark, the rationale
-%% and discrimination evidence, and the two-mandate capital section. Every number is
-%% carried over verbatim from the earlier source, which binds to claims.json,
-%% results/warranted.json, results/mechanism.json and results/capital_v2.json; nothing
-%% here is recomputed (gated by tools/check_numbers_match.py).
+%% Main text is held to EL's 2,000-word cap by tools/wordcount.py. The additional
+%% analyses and the experimental prompts are in supplementary.tex, not an appendix: EL's
+%% cap excludes references and names no other exclusion, so an appendix counts against it.
 %%
-%% Layout: 3p, not preprint -- a measured table-width decision. The four tables are
-%% byte-identical copies of paper/src/tables/ (gated by tools/check_assets.py) so that
-%% paper/tools/verify_tables.py keeps covering them. They were laid out for cas-sc's
-%% 468pt block; elsarticle's `preprint` block is 390pt, so they ran up to 153pt past the
-%% right margin. `3p,10pt` gives exactly 468pt. tabcolsep drops 6pt -> 4pt to clear the
-%% residual. Re-measure with tools/check_layout.py after any change.
+%% Every number here is bound to the artifact that produced it by tools/bind_numbers.py,
+%% which reads this file and supplementary.tex together -- moving text between the two
+%% must not drop a number out of coverage. Table cells are re-derived independently by
+%% tools/check_tables.py.
+%%
+%% Layout: 3p, not preprint -- a measured decision. The tables were laid out for a 468pt
+%% text block; elsarticle's `preprint` block is 390pt and ran them up to 153pt past the
+%% right margin. `3p,10pt` gives exactly 468pt, and tabcolsep drops 6pt -> 4pt to clear
+%% the residual. Re-measure with tools/check_layout.py after any change.
 \documentclass[3p,10pt,authoryear]{elsarticle}
-\usepackage[T1]{fontenc} % scalable Type-1 fonts (fixes Type-3/ligature extraction)
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{booktabs}
-% \eqref for the ASRF equation. cas-sc pulls amsmath in for the earlier build; elsarticle
-% does not, so the EL cut has to ask for it explicitly.
-\usepackage{amsmath}
-
-% The 2026 press-release URLs are 100+ characters of hyphen-joined words and ran 171pt
-% and 261pt into the margin under url's default break set.
-\usepackage[hyphens]{url}
-\def\UrlBreaks{\do\/\do-\do.\do_\do?\do\&\do\=\do\#\do:\do\~\do\%}
-\Urlmuskip=0mu plus 3mu\relax
-\setlength{\emergencystretch}{3em}
-
-% Tables are copies and must not be edited; padding is set from outside instead.
-\setlength{\tabcolsep}{4pt}
-% 3p sets belowcaptionskip to 0pt, which puts the tabular's \toprule hard against the
-% caption's last line, where it reads as an underline. Table notes now sit below the
-% body (Elsevier's rule), so both gaps need room.
-\setlength{\abovecaptionskip}{10pt}
-\setlength{\belowcaptionskip}{7pt}
-
-% elsarticle folds the word "Appendix" into \thesection, so \ref{app:robust} expands to
-% "Appendix A" and every "Appendix~\ref{...}" rendered "Appendix Appendix A". It also
-% leaves appendix floats running on from the main text, where EL requires them numbered
-% separately (Table A.1). Restore cas-sc's semantics and restart the float counters.
-% \thetable builds on \@Alph\c@section directly, so this does not disturb A.1/A.2.
-\makeatletter
-\let\EL@appendix\appendix
-\renewcommand\appendix{%
-  \EL@appendix
-  \setcounter{table}{0}%
-  \setcounter{figure}{0}%
-  \gdef\thesection{\@Alph\c@section}%
-  \gdef\@seccntformat##1{\appendixname~\csname the##1\endcsname\@seccntDot\hskip 0.5em}%
-}
-\makeatother
-
-\usepackage{listings}
-\lstset{breaklines=true,breakatwhitespace=false,basicstyle=\ttfamily\scriptsize,
- columns=fullflexible,frame=none,xleftmargin=0pt,upquote=true,
- showstringspaces=false,breakindent=0pt,postbreak=}
-
-\graphicspath{{figures/}}
+\input{preamble}
 \journal{Economics Letters}
 
 \begin{document}
@@ -203,7 +159,7 @@ and the quantity of interest is the deviation
 $\Delta\beta=\beta_{\mathrm{observed}}-\beta_{\mathrm{benchmark}}$, differenced within
 firm. The long-run default rate and the asset correlation are inputs rather than
 measurements, so every benchmark figure is reported against a grid of sixteen
-calibrations over both (Appendix~\ref{app:robust}).
+calibrations over both (supplementary material).
 
 \section{Results}\label{sec:results}
 \subsection{Economic cyclicality across AI models}\label{sec:pro}
@@ -231,8 +187,8 @@ benchmark while generally moving them further from the point-in-time benchmark. 
 greater capability improves cyclical behaviour therefore depends on the intended economic
 function of the assessment. Model choice matters within that band: $18$ of $21$ pairs
 differ significantly under a paired bootstrap, and the two frontier models converge near
-$0.19$ from different starting points. The result survives the checks in
-Table~\ref{tab:robust}: the placebo moves ratings only $0.0425$ notches per step, leaving a
+$0.19$ from different starting points. The result survives the robustness checks reported in the
+supplementary material: the placebo moves ratings only $0.0425$ notches per step, leaving a
 net $0.387$ (95\% CI $[0.363,0.412]$), both pooled over the five pre-registered models, and the coefficient holds under served-model fixed
 effects, a log-probability estimator and the Amato--Furfine ordered probit.
 
@@ -355,77 +311,6 @@ All data and code are openly available in a citable Zenodo archive,
 \url{https://doi.org/10.5281/zenodo.21864041} (mirrored on GitHub). Reproduction is
 offline, deterministic and free \citep{artifact2026}.
 
-\appendix
-\section{Additional analyses and implementation details}\label{app:robust}
-The study comprises $80{,}590$ recorded assessments, all of which were successfully parsed.
-The rating scale has $21$ points because the default grades D, SD and RD share the bottom
-notch with C. Table~\ref{tab:firmspec} reports the synthetic-firm generation
-specification; the comparison with real firms there concerns the marginal ranges of each
-financial indicator, not firm scale or the joint covariance structure of real filings.
-
-\emph{The cyclical benchmark.} The stated default rates invert, through
-\eqref{eq:asrf}, to a systematic-factor path of $+0.78$, $+0.05$, $-0.41$, $-1.01$ and
-$-1.70$ across the five states, with the neutral state taken as the long-run average and the
-Basel corporate asset correlation at that rate. Each firm's neutral-state rating is read
-as a \emph{conditional} default probability at the neutral-state factor and de-conditioned
-through \eqref{eq:asrf} to recover that firm's unconditional $p$; the benchmark path is
-then that firm's conditional PD at each state's factor, so the comparison with the observed
-slope is within-firm throughout and benchmarks changes rather than levels. Across the
-sixteen-cell grid spanning long-run default rates of $1.0$ to $4.0$ per cent and asset
-correlations from the Basel formula and fixed at $0.12$, $0.20$ and $0.24$, the benchmark
-sensitivity ranges from $1.34$ to $2.21$ and every model remains significantly less
-sensitive than the benchmark. The notch ladder is capped at AAA, which truncates the
-benchmark path in benign states; that truncation alone biases the benchmark downward, so
-the measured shortfall understates the gap to the extent the truncation binds. Other
-sources of benchmark error are not signed by this argument.
-
-\emph{Placebo and alternative estimators.} The pooled macroeconomic slope is $0.4295$
-against $0.0425$ for the matched placebo, yielding a placebo-adjusted effect of $0.387$
-(95\% CI $[0.363,0.412]$). A joint specification containing both axes returns the same
-coefficient. Served-model fixed effects shift OpenAI coefficients by less than $0.003$.
-Table~\ref{tab:robust} reports the expected-notch and ordered-probit estimates and
-Table~\ref{tab:ofat} the single-indicator decomposition. The rating-token probability
-estimator corroborates the stabilisation of the \emph{rating} under the through-the-cycle
-instruction; it does not independently establish the suppression of the stated default
-probabilities.
-
-\emph{Real fundamentals.} Using FY2024 data from $80$ SEC filers, with names, tickers, CIKs
-and dates removed before data collection, positive macroeconomic sensitivity replicates in
-all four models tested: GPT-4o-mini $0.814$, GPT-4o $0.407$, GPT-6 Astra $0.151$ and Gemini
-Flash $0.094$, all intervals excluding zero. This replicates the sign and significance of
-the sensitivity, not every component of the main result. On a 40-firm subsample of those filers, GPT-6 Astra identifies $7/40$
-de-identified firms and GPT-4o $0/40$, which is why the primary design is synthetic.
-Table~\ref{tab:secondary} reports additional measures of cyclical behaviour and the
-cross-epoch drift, the change in the coefficient when the same experimental condition
-was repeated 2.5 months later.
-
-\emph{Rationale and discrimination measures (post-hoc).} These analyses are exploratory
-re-use of the recorded assessments, specified after the data existed and not part of the
-pre-registered estimand set. Two lexicons are fixed in source before any per-model rate is
-computed, one for reference to macroeconomic conditions and one for explicit
-through-the-cycle framing; the macroeconomic lexicon excludes bare ``risk'' and
-``outlook'' and the through-the-cycle lexicon excludes bare ``stable'', which the generic
-stability instruction injects by construction. Rates are formed per firm before averaging.
-Discrimination is measured against designed credit-quality tiers, not realised default
-outcomes. A tier-stratified sample of $1{,}400$ rationales with their automatic labels is in
-the replication archive for hand-coding.
-
-\emph{Capital mapping.} The baseline uses a stylised $21$-notch probability-of-default (PD)
-ladder anchored at approximately AAA $0.01$\%, BBB $0.25$\%, BB $1.1$\%, B $5$\% and CCC
-$20$\%, with loss given default (LGD) $=0.45$ and maturity $=2.5$ years, and the Basel
-$0.05$\% PD input floor of \citet[CRE32.4]{bcbs_cre32}. A $259$-cell sensitivity grid
-leaves the sign of the through-the-cycle deviation positive in every cell.
-
-\input{tables/table0_firm_profiles.tex}
-\input{tables/table3_robustness.tex}
-\input{tables/table4_macro_factors.tex}
-\input{tables/table5_secondary.tex}
-
-\section{Experimental prompts}\label{app:prompts}
-The instruction framings and the macroeconomic and placebo blocks below are extracted
-programmatically from the data-collection code (\texttt{agent.py}) and reproduce the
-executed instrument verbatim.
-\input{appendix_prompts.tex}
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{refs}
