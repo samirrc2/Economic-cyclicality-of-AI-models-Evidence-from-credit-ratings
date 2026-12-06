@@ -2,7 +2,7 @@
 
 Writes results/mechanism.json and results/rationale_validation_sample.csv.
 
-Answers the FRL rejection's objection that the through-the-cycle interpretation is "not
+Answers the earlier review's objection that the through-the-cycle interpretation is "not
 sufficiently convincing" -- which it was, because for five of seven models it rested on
 elicited probabilities the paper itself disclaims. Both analyses here reuse frozen data
 and add no capture:

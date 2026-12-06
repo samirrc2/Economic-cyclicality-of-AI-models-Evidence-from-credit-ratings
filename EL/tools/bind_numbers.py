@@ -2,9 +2,9 @@
 
 Replaces the earlier check_numbers_match.py, whose premise stopped being true. That tool
 checked EL's literals against paper/src/manuscript.tex, on the assumption that EL was a
-pure cut of the FRL manuscript. EL now carries results the FRL submission does not -- the
+pure cut of the earlier manuscript. EL now carries results the earlier submission does not -- the
 warranted benchmark, the rationale and discrimination measures, the two-mandate capital
-figures -- so "present in the FRL source" is no longer the right test, and leaving it in
+figures -- so "present in the earlier source" is no longer the right test, and leaving it in
 place would have meant either a permanently failing gate or weakening it until it proved
 nothing.
 

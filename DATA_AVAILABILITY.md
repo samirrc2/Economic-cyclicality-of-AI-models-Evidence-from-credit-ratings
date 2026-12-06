@@ -1,14 +1,14 @@
 # Data availability statement
 
-*(For the Finance Research Letters submission — Elsevier research-data practice:
+*(For the earlier submission — Elsevier research-data practice:
 deposit supporting materials in a repository, then cite and link them from the article.)*
 
 All data and code required to reproduce every number, table and figure in this article
 are openly available on GitHub and archived on Zenodo:
 
-https://github.com/samirrc2/Does-AI-rate-through-the-cycle---Procyclicality-in-credit-assessment
+https://github.com/samirrc2/Economic-cyclicality-of-AI-models-Evidence-from-credit-ratings
 
-> Chincholikar, S. & Chawla, R. (2026). *Does AI rate through the cycle? —
+> Chincholikar, S. & Chawla, R. (2026). *Economic cyclicality of AI models —
 > reproducibility artifact* [data set + software]. Zenodo.
 > https://doi.org/10.5281/zenodo.21864041
 

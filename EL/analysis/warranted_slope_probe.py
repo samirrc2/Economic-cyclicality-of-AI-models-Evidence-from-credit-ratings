@@ -1,6 +1,6 @@
 """Feasibility probe: how much SHOULD an identical firm be downgraded across the macro axis?
 
-Written in response to the FRL rejection, whose central substantive objection was that
+Written in response to the earlier review, whose central substantive objection was that
 "the analysis does not clearly distinguish legitimate macroeconomic sensitivity from
 excessive rating procyclicality."
 

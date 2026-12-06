@@ -1,6 +1,6 @@
 """Economics Letters compliance gate for EL/src/manuscript.tex.
 
-EL's Guide for Authors sets caps the FRL version does not have to meet:
+EL's Guide for Authors sets caps the earlier target did not have to meet:
 
   main text   2,000 words   "Contributions are usually limited to 2,000 words
                              excluding references"
@@ -11,7 +11,7 @@ EL's Guide for Authors sets caps the FRL version does not have to meet:
 
 The 2,000-word rule names only references as excluded, so this script reports TWO
 totals: a `strict` figure that counts everything but references, and the `main-text`
-figure on the same convention the FRL gate uses (excluding abstract, keywords,
+figure on the same convention the earlier gate used (excluding abstract, keywords,
 highlights, tables, figures, captions, declarations and appendices). The main-text
 figure is the one the cap is checked against, matching how letters are counted in
 practice; the strict figure is printed so the margin under a harsher reading is

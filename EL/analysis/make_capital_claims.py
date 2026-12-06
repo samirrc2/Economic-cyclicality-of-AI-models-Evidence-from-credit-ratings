@@ -1,6 +1,6 @@
 """R4: the capital consequence, rebuilt on a stated convention -> results/capital_v2.json.
 
-The FRL rejection found the capital section unconvincing:
+The earlier review found the capital section unconvincing:
 
     "The interpretation of ... the regulatory capital implications is not sufficiently
      convincing."

@@ -1,7 +1,7 @@
-"""Warranted point-in-time sensitivity: the benchmark the FRL rejection said was missing.
+"""Warranted point-in-time sensitivity: the benchmark the earlier review said was missing.
 
     "the analysis does not clearly distinguish legitimate macroeconomic sensitivity
-     from excessive rating procyclicality"  -- FRL decision letter
+     from excessive rating procyclicality"  -- the decision letter
 
 Holding fundamentals byte-identical establishes ATTRIBUTION: the rating moved because of
 the macro block and not because credit quality changed. It does not establish

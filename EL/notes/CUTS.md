@@ -1,21 +1,21 @@
 # Word budget: 3,816 → 2,000 (EL)
 
-> **Superseded by the post-rejection rewrite.** The budget below describes the FIRST
+> **Superseded by the post-review rewrite.** The budget below describes the FIRST
 > cut, made from the pre-rejection manuscript. The current EL manuscript is cut from the
 > rebuilt paper instead and lands at **1,751 words**. What carries over is the method —
 > measure per section, cut restatement before evidence, and never cut a referee answer —
 > and the record of which quantities were moved to the appendix.
 
-Measured with `EL/tools/wordcount.py`, which inherits the FRL counting convention
+Measured with `EL/tools/wordcount.py`, which inherits the earlier counting convention
 (texcount on a stripped copy, plus 3.5 words per citation command, because texcount
 scores `\citep{...}` as zero but it renders as "(Author et al., 2024)").
 
 ## Where the 2,500 was
 
-Per-section measurement of `paper/src/manuscript.tex` at the FRL submitted state
-(2,499 main-text words against FRL's 2,500 cap — one word of margin):
+Per-section measurement of `paper/src/manuscript.tex` at the earlier submitted state
+(2,499 main-text words against the earlier 2,500 cap — one word of margin):
 
-| Section | FRL | EL target |
+| Section | Earlier | EL target |
 |---|---|---|
 | 1. Introduction | 485 | 450 (absorbs §2) |
 | 2. Related literature | 248 | — folded in |
@@ -29,7 +29,7 @@ Per-section measurement of `paper/src/manuscript.tex` at the FRL submitted state
 ## What was actually cut
 
 **No claim, number, interval, caveat or citation was dropped.** Every figure in the EL
-manuscript is carried over verbatim from the FRL version, which binds to `claims.json`.
+manuscript is carried over verbatim from the earlier version, which binds to `claims.json`.
 Nothing in `EL/` recomputes anything.
 
 1. **"Related literature" folded into the Introduction** (−248 as a section). This is the
@@ -63,7 +63,7 @@ Nothing in `EL/` recomputes anything.
 5. **Two adverbial phrases** (−~14): "a common set of indicators including", "and isolates
    the macro axis as the treatment contrast".
 
-6. **Also cut as EL-ineligible:** the FRL `\printcredits` block (CRediT moves to the title
+6. **Also cut as EL-ineligible:** the earlier `\printcredits` block (CRediT moves to the title
    page), and the `\begin{highlights}` environment (EL wants highlights as a separate
    upload, so they live in `src/highlights.tex` and render to `out/highlights.pdf`).
 
@@ -97,7 +97,7 @@ prints this figure on every run but does not gate on it, because:
 - EL's own published letters carry appendices and online supplements beyond 2,000 words;
 - the cap is worded "usually limited to", i.e. editorial rather than mechanical;
 - gating the strict figure would require deleting Appendix A, which exists to answer the
-  FRL referees and is the paper's robustness evidence.
+  earlier referees and is the paper's robustness evidence.
 
 If a desk editor applies the strict reading, the fallback is to move Appendices A and B out
 of the manuscript and submit them as supplementary material — EL explicitly invites
@@ -113,7 +113,7 @@ fix was the document class, not the tables — see README, "Layout: why `3p,10pt
 `preprint`". If a table ever has to change for EL, change `paper/src/` first, re-run
 `verify_tables.py` there, then re-copy.
 
-## Second cut: the post-rejection manuscript (current)
+## Second cut: the post-review manuscript (current)
 
 The rebuilt paper is 3,816 main-text words, so this cut removes ~2,100 rather than ~500.
 What survives is everything that answers the decision letter:

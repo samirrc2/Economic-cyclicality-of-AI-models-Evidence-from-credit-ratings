@@ -1,7 +1,7 @@
 """Re-derive every cell of EL's tables from the frozen artifacts.
 
 EL generates its own tables (EL/analysis/make_el_tables.py) because the EL manuscript
-reports the warranted benchmark in its headline table and because the repository's FRL
+reports the warranted benchmark in its headline table and because the repository's the earlier submission
 submission must not be disturbed to serve a different venue. That independence costs
 something: EL's tables are no longer covered by paper/tools/verify_tables.py, which reads
 paper/src/tables.

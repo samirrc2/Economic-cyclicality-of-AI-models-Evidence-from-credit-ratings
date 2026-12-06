@@ -1,6 +1,6 @@
 """R1: observed vs warranted vs excess procyclicality -> results/warranted.json.
 
-Answers the FRL rejection's central substantive objection, that the paper "does not
+Answers the earlier review's central substantive objection, that the paper "does not
 clearly distinguish legitimate macroeconomic sensitivity from excessive rating
 procyclicality". warranted.py supplies the benchmark; this applies it per model and
 attaches the same firm-clustered, tier-stratified bootstrap every other estimand uses.

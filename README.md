@@ -7,7 +7,7 @@ repository is the frozen experiment they read.
 **Authors:** Samir Chincholikar (Independent researcher) · Robin Chawla (Independent researcher, corresponding author)
 **ORCID:** [0009-0007-2779-3492](https://orcid.org/0009-0007-2779-3492) · [0009-0007-2807-3948](https://orcid.org/0009-0007-2807-3948)
 **Contact:** robin.chawla.cse14@iitbhu.ac.in · samir.chincholikar@gmail.com
-**Repository:** https://github.com/samirrc2/Does-AI-rate-through-the-cycle---Procyclicality-in-credit-assessment
+**Repository:** https://github.com/samirrc2/Economic-cyclicality-of-AI-models-Evidence-from-credit-ratings
 **Zenodo DOI:** [10.5281/zenodo.21864041](https://doi.org/10.5281/zenodo.21864041)
 
 This repository regenerates every number, table, and figure in the paper from a **frozen
@@ -138,8 +138,9 @@ gates (word and format caps, number binding, table re-derivation, margins), then
 any gate fails.
 
 There is **no anonymised manuscript and no tracked-changes copy**. EL runs a *single*
-anonymized review, so there is nothing to blind; and the previous submission's tracked copy
-is what the rejecting editor read. See `EL/notes/frl_history/`.
+anonymized review, so there is nothing to blind; and at the earlier submission a tracked
+copy uploaded beside the clean one became the editor's reading copy. The correspondence
+from that round is kept in `EL/notes/prior_review/`.
 
 ## Repository layout
 
@@ -168,7 +169,7 @@ EL/                          the Economics Letters submission, self-contained
   analysis/                  the benchmark, mechanism and capital estimands -> EL/results/
   results/                   warranted.json, mechanism.json, capital_v2.json
   tools/                     build.sh and the four gates
-  notes/                     compliance audit, word budget, and the FRL history
+  notes/                     compliance audit, word budget, earlier-round correspondence
 
 PREREGISTRATION.md           frozen day-1 contract (estimands, battery, gate, stopping rules)
 PREREGISTRATION.freeze.txt   SHA-256 freeze of the contract

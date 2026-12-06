@@ -37,7 +37,7 @@
     "reader who clones the repository reproduces every number.",
     "",
     "The manuscript now lives in EL/ and is submitted to Economics Letters. The former paper/",
-    "tree held the superseded Finance Research Letters submission and was removed; its gates",
+    "tree held the superseded earlier submission and was removed; its gates",
     "(bind_manuscript_numbers, verify_tables, verify_locators, check_readme, check_release and",
     "the tracked-changes checks) are replaced by the EL equivalents listed below, which cover",
     "the manuscript that is actually being submitted. EL/tools/build.sh runs all of them and",

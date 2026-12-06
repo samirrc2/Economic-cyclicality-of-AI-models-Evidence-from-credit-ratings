@@ -26,7 +26,7 @@ WHAT IS DELIBERATELY ABSENT
   round. There is nothing to blind, and submitting a blinded copy would be noise.
 
   No tracked-changes copy of any kind. This is a fresh submission with nothing to track
-  against, and the Finance Research Letters decision letter singled out revision marks as
+  against, and the earlier decision letter singled out revision marks as
   what made the paper unreadable -- a tracked file uploaded beside the clean one became the
   editor's reading copy. See notes/frl_history/frl_decision_letter.txt.
 

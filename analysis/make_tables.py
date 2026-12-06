@@ -1,5 +1,5 @@
 """Export the paper's tables from claims.json to results/tables/ as CSV + LaTeX.
-FRL table style: booktabs (no vertical rules), notes below, editable text. Pure, $0.
+Elsevier table style: booktabs (no vertical rules), notes below, editable text. Pure, $0.
 
   python3 analysis/make_tables.py            # reads ./claims.json
   python3 analysis/make_tables.py --claims claims.json --out results/tables

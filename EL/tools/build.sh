@@ -22,7 +22,7 @@ PY_BIN="${PY_BIN:-$EL/../.venv/bin/python}"
 [ -x "$PY_BIN" ] || PY_BIN=python3
 
 # EL generates its own tables and figures, into EL/ only. The repository's paper/ is
-# never written to: EL is a separate venue with a different headline table, and the FRL
+# never written to: EL is a separate venue with a different headline table, and the earlier
 # submission's own artifacts must not move to serve it.
 echo "[el] artifacts (observed/warranted/excess, mechanism, capital)"
 "$PY_BIN" "$EL/analysis/make_warranted_claims.py" >/dev/null

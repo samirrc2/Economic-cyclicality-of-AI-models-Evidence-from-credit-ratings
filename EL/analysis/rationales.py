@@ -1,6 +1,6 @@
 """R3a: what the models SAY, from the 95,617 rationales already captured and never used.
 
-The FRL rejection found the through-the-cycle interpretation unconvincing:
+The earlier review found the through-the-cycle interpretation unconvincing:
 
     "The interpretation of the through-the-cycle prompting results ... is not
      sufficiently convincing."

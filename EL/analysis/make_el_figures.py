@@ -2,7 +2,7 @@
 
 EL owns its artwork because two Elsevier artwork rules are broken by the repository's
 own Figure 2 and fixing them in `analysis/make_revision_figures.py` would have meant
-editing the FRL submission:
+editing the earlier submission:
 
   * **In-figure title.** The repository's Figure 2 carries the sentence "Asymmetry with
     95% firm-clustered bootstrap CIs: every model downgrades faster than it upgrades"

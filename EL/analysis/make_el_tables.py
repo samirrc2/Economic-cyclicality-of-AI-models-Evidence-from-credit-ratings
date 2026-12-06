@@ -1,12 +1,12 @@
 """EL's tables, written into EL/src/tables. Never touches paper/.
 
 EL owns its tables because the EL manuscript makes a different headline claim from the
-repository's FRL manuscript -- it reports the warranted benchmark alongside the observed
-slope -- and because the FRL submission's own table layout must not be disturbed to serve
+repository's earlier manuscript -- it reports the warranted benchmark alongside the observed
+slope -- and because the earlier submission's own table layout must not be disturbed to serve
 a different venue.
 
 Five tables, differing from the repository's in four ways, each answering a defect the
-FRL decision letter named ("several tables and figures are incomplete or poorly
+the decision letter named ("several tables and figures are incomplete or poorly
 presented"):
 
   * **Table 1 reports observed / warranted / excess.** The warranted benchmark is EL's

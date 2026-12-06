@@ -1,9 +1,9 @@
-# Revision plan — addressing the FRL rejection
+# Revision plan — addressing the earlier review
 
 > **STATUS (5 Dec 2026): implemented, except R2.** R1 was run and its result is decisive —
 > all seven models are significantly *under*-responsive against the point-in-time
 > benchmark, so the reframing below was adopted and the manuscript rebuilt around it.
-> Every analysis item is complete and every presentation item is applied; all FRL gates
+> Every analysis item is complete and every presentation item is applied; all gates
 > pass (130/130 numbers bound, 285/285 table cells re-derived, 55/55 locators resolve).
 > **R2 is not done** — it needs published agency transition matrices that are not in this
 > repository and could not be obtained offline. **R3c is not done** — the Ollama runtime
@@ -248,7 +248,7 @@ and reads as a wall of text. Splitting caption (what the table shows) from notes
 it) is a large, cheap legibility gain and goes directly at "poorly presented".
 
 ### M7 — Reinstate a literature section
-It was folded into the introduction for the EL word limit. If the target is FRL-length, bring
+It was folded into the introduction for the EL word limit. If the target is full-length, bring
 it back — the editor's "coherent research framework" complaint is partly that the paper does
 not situate its benchmark choice in the TTC literature, which is exactly what R1 now needs.
 
@@ -264,7 +264,7 @@ notation for negative numbers, CI delimiters and spacing, model-name spelling (`
 vs American spelling, and whether tables are referenced as "Table 1" or "Tab. 1". Add a
 checker to `paper/tools/` so it stays fixed.
 
-### M10 — Fix the appendix float numbering in the FRL source too
+### M10 — Fix the appendix float numbering in the earlier source too
 EL requires appendix floats numbered separately (Table A.1, A.2); this was fixed in `EL/` but
 `paper/` still numbers them in the main-text sequence. Worth aligning either way.
 
@@ -306,7 +306,7 @@ Three options:
   table; everything else goes to appendices and the Zenodo archive. Viable, but EL is
   accept-or-reject with no revision round, so it is one shot at a paper whose core framing
   has just changed.
-- **Return to FRL with a genuinely new paper.** The rejection was not "never"; it was a
+- **Return to the earlier target with a genuinely new paper.** The rejection was not "never"; it was a
   presentation failure plus an identification gap. A resubmission that leads with the
   benchmark and the "neither TTC nor PIT" result is a different paper, and the editor saw
   the underlying work as "timely and relevant".
