@@ -18,8 +18,12 @@ export PATH="$PATH:$HOME/Library/TinyTeX/bin/universal-darwin"
 mkdir -p "$OUT"
 
 command -v pdflatex >/dev/null || { echo "[el] pdflatex not found"; exit 2; }
-PY_BIN="${PY_BIN:-$EL/../.venv/bin/python}"
-[ -x "$PY_BIN" ] || PY_BIN=python3
+# Interpreter, in order of preference: an explicitly exported PY (what a reproduction
+# harness sets, since .venv is gitignored and a fresh clone has none), then this
+# repository's own venv, then whatever python3 is on PATH. The last is a fallback that
+# may lack scipy/matplotlib/pymupdf; requirements.txt lists what is needed.
+PY_BIN="${PY_BIN:-${PY:-$EL/../.venv/bin/python}}"
+[ -x "$PY_BIN" ] || PY_BIN="$(command -v python3)"
 
 # EL generates its own tables and figures, into EL/ only. The repository's paper/ is
 # never written to: EL is a separate venue with a different headline table, and the earlier

@@ -151,6 +151,30 @@ if [ "$A" = "$B" ]; then
     echo "  [FAIL] claims_revision.json differs from the committed copy"; REV_OK=0
   fi
   rm -rf "$RTMP"
+
+  # ---- the EL estimands, which neither claims.json nor the revision set covers ---
+  # The warranted-sensitivity benchmark, the mechanism measures and the two-mandate
+  # capital figures are the paper's headline results and live under EL/results/. They
+  # were committed but never regenerated here, so three runs agreed only because
+  # nothing touched them: they were being copied, not reproduced. A corrupted capture
+  # feeding them would have passed every check.
+  echo "  regenerating the EL estimands…"
+  ETMP="$(mktemp -d)"
+  "$PY" EL/analysis/make_warranted_claims.py  >/dev/null 2>&1
+  "$PY" EL/analysis/make_mechanism_claims.py  >/dev/null 2>&1
+  "$PY" EL/analysis/make_capital_claims.py    >/dev/null 2>&1
+  for f in warranted.json mechanism.json capital_v2.json; do
+    if [ ! -s "EL/results/$f" ]; then
+      echo "  [FAIL] EL/results/$f did not regenerate"; REV_OK=0; continue
+    fi
+    if git diff --quiet -- "EL/results/$f" 2>/dev/null; then
+      echo "  [OK ] EL/results/$f"
+    else
+      echo "  [FAIL] EL/results/$f differs from the committed copy"; REV_OK=0
+    fi
+  done
+  rm -rf "$ETMP"
+
   if [ "$REV_OK" = 1 ]; then
     echo "  ==> BYTE-IDENTICAL. Full reproduction verified."
   else
