@@ -1,0 +1,29 @@
+Finance Research Letters -- decision on
+"Does AI rate through the cycle? Procyclicality in credit assessment"
+
+REJECTED. The editor's reasons, verbatim:
+
+  The manuscript requires substantial improvement in its presentation and organization.
+  The formatting is inconsistent, several tables and figures are incomplete or poorly
+  presented, and the extensive revision marks make the paper very difficult to read.
+  Beyond these issues, the additional experiments are not well integrated into a coherent
+  research framework. I also remain concerned that the analysis does not clearly
+  distinguish legitimate macroeconomic sensitivity from excessive rating procyclicality.
+  The interpretation of the through-the-cycle prompting results and the regulatory capital
+  implications is not sufficiently convincing.
+
+WHY THIS FILE IS KEPT
+---------------------
+The Economics Letters submission is a direct response to this letter, so the letter is the
+rationale for most of what the EL manuscript now contains. The substantive half is answered
+by the warranted-sensitivity benchmark (Section 2.1 and Table 1), by the rationale and
+rank-discrimination evidence, which carries the instruction result without relying on the
+models' stated default probabilities, and by the two-mandate capital section. The
+presentation half is answered by rules the EL build now enforces mechanically: no blank
+table cells, notes below the table body rather than in the caption, every table inside the
+measure, and no tracked-changes copy anywhere in the submission -- the editor's "extensive
+revision marks" remark describes a tracked-changes PDF that was uploaded alongside the
+clean one and became the reading copy.
+
+See FRL_REJECTION_PLAN.md in the parent directory for the item-by-item plan, and
+round1_reviews.txt for the three referee reports from the earlier round.

@@ -1,0 +1,1838 @@
+{
+  "meta": {
+    "draws": 2000,
+    "macro_lexicon": "\\b(macro\\w*|recession\\w*|downturn\\w*|slowdown\\w*|economic\\w*|economy|gdp|unemploy\\w*|credit spread\\w*|lending standard\\w*|credit condition\\w*|business cycle|cyclical\\w*|operating environment|market condition\\w*|default rate\\w*|stress\\w*|expansion\\w*|boom\\w*)\\b",
+    "seed": 4242,
+    "status": "POST-HOC EXPLORATORY -- not pre-registered. These analyses reuse frozen captures collected for other estimands; the lexicons and the discrimination measure were specified after the data existed. Report as exploratory in the manuscript and in PREREGISTRATION_AMENDMENTS.md.",
+    "ttc_lexicon": "(through[- ]the[- ]cycle|through[- ]cycle|thru[- ]cycle|across the cycle|over the cycle|full (?:economic |credit )?cycle|mid[- ]cycle|cycle[- ]neutral|normalis\\w*|normaliz\\w*|temporary (?:macro\\w*|economic)|transitory)",
+    "validation": "results/rationale_validation_sample.csv -- hand-code the *_human columns and report agreement with *_auto before citing any rate in the manuscript."
+  },
+  "pd_retention_by_framing": {
+    "v_stable": {
+      "n_models": 7,
+      "per_model_max": 0.917980287322,
+      "per_model_min": 0.419038218597
+    },
+    "v_ttc": {
+      "n_models": 7,
+      "per_model_max": 0.587163817828,
+      "per_model_min": -0.106480360141
+    }
+  },
+  "r3a_rationales": {
+    "v_pit": {
+      "macro_rate_mean": 0.872500000000,
+      "macro_rate_range": [
+        0.702500000000,
+        0.997500000000
+      ],
+      "macro_rate_severity_spread": 0.329464285714,
+      "n_models": 7,
+      "n_rows": 5600,
+      "per_model": {
+        "gemini_flash": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.975000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.400000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.193750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.943750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.702500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "gemini_flash_lite": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.875000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.600000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.475000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.775000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 0.987500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.742500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "gemini_pro": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.906250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.581250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.987500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.895000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_41_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.987500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.997500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_4o": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.956250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.918750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.875000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.987500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.947500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_4o_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.981250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.831250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.800000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.922500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_astra": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.768750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.875000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.862500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.993750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.900000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        }
+      },
+      "ttc_rate_mean": 0.000000000000,
+      "ttc_rate_range": [
+        0.000000000000,
+        0.000000000000
+      ]
+    },
+    "v_stable": {
+      "macro_rate_mean": 0.727142857143,
+      "macro_rate_range": [
+        0.535000000000,
+        0.982500000000
+      ],
+      "macro_rate_severity_spread": 0.386607142857,
+      "n_models": 7,
+      "n_rows": 5600,
+      "per_model": {
+        "gemini_flash": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.518750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.193750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.175000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.800000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 0.987500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.006250000000
+            }
+          },
+          "macro_rate": 0.535000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.001250000000
+        },
+        "gemini_flash_lite": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.762500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.462500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.537500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.800000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 0.912500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.695000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "gemini_pro": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.593750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.006250000000
+            },
+            "-1": {
+              "macro_rate": 0.543750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.418750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.868750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.037500000000
+            },
+            "2": {
+              "macro_rate": 0.856250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.081250000000
+            }
+          },
+          "macro_rate": 0.656250000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.025000000000
+        },
+        "openai_41_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.968750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.975000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.975000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.993750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.982500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_4o": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.862500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.825000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.700000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.750000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 0.900000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.807500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_4o_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.962500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.825000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.525000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.887500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.840000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_astra": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.712500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.162500000000
+            },
+            "-1": {
+              "macro_rate": 0.462500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.043750000000
+            },
+            "0": {
+              "macro_rate": 0.425000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.031250000000
+            },
+            "1": {
+              "macro_rate": 0.618750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.112500000000
+            },
+            "2": {
+              "macro_rate": 0.650000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.150000000000
+            }
+          },
+          "macro_rate": 0.573750000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.100000000000
+        }
+      },
+      "ttc_rate_mean": 0.018035714286,
+      "ttc_rate_range": [
+        0.000000000000,
+        0.100000000000
+      ]
+    },
+    "v_terse": {
+      "macro_rate_mean": 0.821607142857,
+      "macro_rate_range": [
+        0.615000000000,
+        0.973750000000
+      ],
+      "macro_rate_severity_spread": 0.409821428571,
+      "n_models": 7,
+      "n_rows": 5600,
+      "per_model": {
+        "gemini_flash": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.818750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.200000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.193750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.862500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.615000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "gemini_flash_lite": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.812500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.525000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.387500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.750000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 0.987500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.692500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "gemini_pro": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.962500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.725000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.500000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.950000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.827500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_41_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.981250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.975000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.918750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.993750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.973750000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_4o": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.912500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.812500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.737500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.968750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.886250000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_4o_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.862500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.668750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.800000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 1.000000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.866250000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        },
+        "openai_astra": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.831250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "-1": {
+              "macro_rate": 0.931250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "0": {
+              "macro_rate": 0.706250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "1": {
+              "macro_rate": 0.993750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            },
+            "2": {
+              "macro_rate": 0.987500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.000000000000
+            }
+          },
+          "macro_rate": 0.890000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.000000000000
+        }
+      },
+      "ttc_rate_mean": 0.000000000000,
+      "ttc_rate_range": [
+        0.000000000000,
+        0.000000000000
+      ]
+    },
+    "v_ttc": {
+      "macro_rate_mean": 0.661428571429,
+      "macro_rate_range": [
+        0.521250000000,
+        0.780000000000
+      ],
+      "macro_rate_severity_spread": 0.344642857143,
+      "n_models": 7,
+      "n_rows": 5600,
+      "per_model": {
+        "gemini_flash": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.700000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.293750000000
+            },
+            "-1": {
+              "macro_rate": 0.250000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.275000000000
+            },
+            "0": {
+              "macro_rate": 0.212500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.268750000000
+            },
+            "1": {
+              "macro_rate": 0.600000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.306250000000
+            },
+            "2": {
+              "macro_rate": 0.843750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.275000000000
+            }
+          },
+          "macro_rate": 0.521250000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.283750000000
+        },
+        "gemini_flash_lite": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.825000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.300000000000
+            },
+            "-1": {
+              "macro_rate": 0.712500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.237500000000
+            },
+            "0": {
+              "macro_rate": 0.725000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.350000000000
+            },
+            "1": {
+              "macro_rate": 0.812500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.275000000000
+            },
+            "2": {
+              "macro_rate": 0.825000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.225000000000
+            }
+          },
+          "macro_rate": 0.780000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.277500000000
+        },
+        "gemini_pro": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.737500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.506250000000
+            },
+            "-1": {
+              "macro_rate": 0.525000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.468750000000
+            },
+            "0": {
+              "macro_rate": 0.431250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.356250000000
+            },
+            "1": {
+              "macro_rate": 0.643750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.506250000000
+            },
+            "2": {
+              "macro_rate": 0.800000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.462500000000
+            }
+          },
+          "macro_rate": 0.627500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.460000000000
+        },
+        "openai_41_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.662500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.493750000000
+            },
+            "-1": {
+              "macro_rate": 0.612500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.506250000000
+            },
+            "0": {
+              "macro_rate": 0.650000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.475000000000
+            },
+            "1": {
+              "macro_rate": 0.831250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.531250000000
+            },
+            "2": {
+              "macro_rate": 0.918750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.562500000000
+            }
+          },
+          "macro_rate": 0.735000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.513750000000
+        },
+        "openai_4o": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.543750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.325000000000
+            },
+            "-1": {
+              "macro_rate": 0.487500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.287500000000
+            },
+            "0": {
+              "macro_rate": 0.500000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.193750000000
+            },
+            "1": {
+              "macro_rate": 0.662500000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.168750000000
+            },
+            "2": {
+              "macro_rate": 0.818750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.175000000000
+            }
+          },
+          "macro_rate": 0.602500000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.230000000000
+        },
+        "openai_4o_mini": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.793750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.056250000000
+            },
+            "-1": {
+              "macro_rate": 0.700000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.056250000000
+            },
+            "0": {
+              "macro_rate": 0.656250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.075000000000
+            },
+            "1": {
+              "macro_rate": 0.818750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.150000000000
+            },
+            "2": {
+              "macro_rate": 0.850000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.237500000000
+            }
+          },
+          "macro_rate": 0.763750000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.115000000000
+        },
+        "openai_astra": {
+          "by_severity": {
+            "-2": {
+              "macro_rate": 0.800000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.893750000000
+            },
+            "-1": {
+              "macro_rate": 0.425000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.943750000000
+            },
+            "0": {
+              "macro_rate": 0.331250000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.975000000000
+            },
+            "1": {
+              "macro_rate": 0.700000000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.825000000000
+            },
+            "2": {
+              "macro_rate": 0.743750000000,
+              "n_firms": 80,
+              "n_rows": 160,
+              "ttc_rate": 0.837500000000
+            }
+          },
+          "macro_rate": 0.600000000000,
+          "n_firms": 80,
+          "n_rows": 800,
+          "ttc_rate": 0.895000000000
+        }
+      },
+      "ttc_rate_mean": 0.396428571429,
+      "ttc_rate_range": [
+        0.115000000000,
+        0.895000000000
+      ]
+    }
+  },
+  "r3b_discrimination": {
+    "v_pit": {
+      "gemini_flash": {
+        "by_state": {
+          "boom": 0.976332229722,
+          "expansion": 0.974705724890,
+          "neutral": 0.977833941281,
+          "severe_recession": 0.975419148434,
+          "slowdown": 0.978170483481
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.006777473909,
+          "ci_low": -0.010411479469,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000913081288
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.002266438341,
+          "ci_low": -0.002309841787,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000163859602
+        },
+        "subgrid": "full"
+      },
+      "gemini_flash_lite": {
+        "by_state": {
+          "boom": 0.973795451445,
+          "expansion": 0.971293113117,
+          "neutral": 0.975027930644,
+          "severe_recession": 0.970465406587,
+          "slowdown": 0.974266091808
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.005744341056,
+          "ci_low": -0.014603970318,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.003330044857
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001831242685,
+          "ci_low": -0.003024368781,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000368711102
+        },
+        "subgrid": "full"
+      },
+      "gemini_pro": {
+        "by_state": {
+          "boom": 0.968994648363,
+          "expansion": 0.965608920959,
+          "neutral": 0.971149070253,
+          "severe_recession": 0.975380682123,
+          "slowdown": 0.971807148700
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.013591006816,
+          "ci_low": 0.000638848888,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.006386033760
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.003655824468,
+          "ci_low": 0.000514185296,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.001897029526
+        },
+        "subgrid": "frontier"
+      },
+      "openai_41_mini": {
+        "by_state": {
+          "boom": 0.969312733915,
+          "expansion": 0.979573509898,
+          "neutral": 0.974949437676,
+          "severe_recession": 0.953532480093,
+          "slowdown": 0.974997494903
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": -0.000751686022,
+          "ci_low": -0.033039339340,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.015780253821
+        },
+        "slope_per_severity_step": {
+          "ci_high": -0.000183948100,
+          "ci_low": -0.007513741700,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.003613652264
+        },
+        "subgrid": "full"
+      },
+      "openai_4o": {
+        "by_state": {
+          "boom": 0.978756390000,
+          "expansion": 0.976477668183,
+          "neutral": 0.980366110875,
+          "severe_recession": 0.978353054222,
+          "slowdown": 0.977747488314
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.005343423185,
+          "ci_low": -0.005619778482,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000403335777
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001699700188,
+          "ci_low": -0.001414877150,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000046314858
+        },
+        "subgrid": "full"
+      },
+      "openai_4o_mini": {
+        "by_state": {
+          "boom": 0.967488399064,
+          "expansion": 0.961335748465,
+          "neutral": 0.966152944541,
+          "severe_recession": 0.911990358569,
+          "slowdown": 0.942736444715
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": -0.032815789668,
+          "ci_low": -0.077411175544,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.055498040495
+        },
+        "slope_per_severity_step": {
+          "ci_high": -0.007914850625,
+          "ci_low": -0.017886840694,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.012959538474
+        },
+        "subgrid": "full"
+      },
+      "openai_astra": {
+        "by_state": {
+          "boom": 0.972692587532,
+          "expansion": 0.975108552600,
+          "neutral": 0.976006042029,
+          "severe_recession": 0.974123392747,
+          "slowdown": 0.975720929947
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.006993130718,
+          "ci_low": -0.004929851058,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.001430805215
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001731510795,
+          "ci_low": -0.001125431367,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000347398778
+        },
+        "subgrid": "frontier"
+      }
+    },
+    "v_stable": {
+      "gemini_flash": {
+        "by_state": {
+          "boom": 0.973207151675,
+          "expansion": 0.972316772850,
+          "neutral": 0.973061973368,
+          "severe_recession": 0.972840937034,
+          "slowdown": 0.972437851491
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.006358465572,
+          "ci_low": -0.007633906008,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000366214641
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001768823381,
+          "ci_low": -0.001834648707,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000061135064
+        },
+        "subgrid": "full"
+      },
+      "gemini_flash_lite": {
+        "by_state": {
+          "boom": 0.972113336175,
+          "expansion": 0.972397363197,
+          "neutral": 0.972845450251,
+          "severe_recession": 0.973537661856,
+          "slowdown": 0.973023040842
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.009381624440,
+          "ci_low": -0.007435661717,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.001424325682
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.002206486832,
+          "ci_low": -0.001766033918,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000347432901
+        },
+        "subgrid": "full"
+      },
+      "gemini_pro": {
+        "by_state": {
+          "boom": 0.967957418532,
+          "expansion": 0.965938532696,
+          "neutral": 0.970290620469,
+          "severe_recession": 0.969420936267,
+          "slowdown": 0.968802163425
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.004993693838,
+          "ci_low": -0.001608714981,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.001463517735
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001594482928,
+          "ci_low": -0.000331473547,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000579066620
+        },
+        "subgrid": "frontier"
+      },
+      "openai_41_mini": {
+        "by_state": {
+          "boom": 0.980534684309,
+          "expansion": 0.977009797618,
+          "neutral": 0.976579862565,
+          "severe_recession": 0.967142540625,
+          "slowdown": 0.966624642295
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": -0.003714186345,
+          "ci_low": -0.022788331903,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.013392143684
+        },
+        "slope_per_severity_step": {
+          "ci_high": -0.001188150010,
+          "ci_low": -0.006345860807,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.003716944269
+        },
+        "subgrid": "full"
+      },
+      "openai_4o": {
+        "by_state": {
+          "boom": 0.975711360167,
+          "expansion": 0.972388248517,
+          "neutral": 0.971766001455,
+          "severe_recession": 0.972394774628,
+          "slowdown": 0.973406429495
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.002508728488,
+          "ci_low": -0.009450003114,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.003316585540
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.000868269343,
+          "ci_low": -0.002100009325,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000561499010
+        },
+        "subgrid": "full"
+      },
+      "openai_4o_mini": {
+        "by_state": {
+          "boom": 0.973913538234,
+          "expansion": 0.970096963448,
+          "neutral": 0.960345003143,
+          "severe_recession": 0.942767732832,
+          "slowdown": 0.942497665325
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": -0.017539357497,
+          "ci_low": -0.048353845014,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.031145805402
+        },
+        "slope_per_severity_step": {
+          "ci_high": -0.005758160643,
+          "ci_low": -0.012505240614,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.008989090893
+        },
+        "subgrid": "full"
+      },
+      "openai_astra": {
+        "by_state": {
+          "boom": 0.972784710591,
+          "expansion": 0.970645847123,
+          "neutral": 0.974846144743,
+          "severe_recession": 0.973908107568,
+          "slowdown": 0.975925971619
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.008973577709,
+          "ci_low": -0.004595189885,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.001123396977
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.002397852603,
+          "ci_low": -0.000515699547,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000752691845
+        },
+        "subgrid": "frontier"
+      }
+    },
+    "v_terse": {
+      "gemini_flash": {
+        "by_state": {
+          "boom": 0.976791442644,
+          "expansion": 0.975820264739,
+          "neutral": 0.975121490944,
+          "severe_recession": 0.976026797680,
+          "slowdown": 0.973056218108
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.006216390720,
+          "ci_low": -0.008616248524,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000764644964
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001256713243,
+          "ci_low": -0.002253659231,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000429333656
+        },
+        "subgrid": "full"
+      },
+      "gemini_flash_lite": {
+        "by_state": {
+          "boom": 0.977816841925,
+          "expansion": 0.971231617481,
+          "neutral": 0.974809979501,
+          "severe_recession": 0.978988597747,
+          "slowdown": 0.976407849199
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.006965770393,
+          "ci_low": -0.005471468370,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.001171755823
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.002683306756,
+          "ci_low": -0.001034946918,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000751974336
+        },
+        "subgrid": "full"
+      },
+      "gemini_pro": {
+        "by_state": {
+          "boom": 0.967647735331,
+          "expansion": 0.966169874414,
+          "neutral": 0.970409648965,
+          "severe_recession": 0.969995022526,
+          "slowdown": 0.970060138370
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.009928046459,
+          "ci_low": -0.005172068163,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.002347287195
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.003067606441,
+          "ci_low": -0.001046029743,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000858483835
+        },
+        "subgrid": "frontier"
+      },
+      "openai_41_mini": {
+        "by_state": {
+          "boom": 0.977763125739,
+          "expansion": 0.978656079771,
+          "neutral": 0.974105360489,
+          "severe_recession": 0.970979206811,
+          "slowdown": 0.977302773347
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.005326221650,
+          "ci_low": -0.021557906715,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.006783918929
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001305187294,
+          "ci_low": -0.004823020967,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.001492114428
+        },
+        "subgrid": "full"
+      },
+      "openai_4o": {
+        "by_state": {
+          "boom": 0.981328417927,
+          "expansion": 0.980116412763,
+          "neutral": 0.977915461783,
+          "severe_recession": 0.977355607932,
+          "slowdown": 0.977790133603
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.002936204366,
+          "ci_low": -0.010665649704,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.003972809994
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.000665314460,
+          "ci_low": -0.002634005240,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.001027189915
+        },
+        "subgrid": "full"
+      },
+      "openai_4o_mini": {
+        "by_state": {
+          "boom": 0.958520691615,
+          "expansion": 0.963899005751,
+          "neutral": 0.961147769641,
+          "severe_recession": 0.921197689542,
+          "slowdown": 0.956431605087
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": -0.017453370025,
+          "ci_low": -0.056472431230,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.037323002073
+        },
+        "slope_per_severity_step": {
+          "ci_high": -0.004147592173,
+          "ci_low": -0.012336340164,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.008211340481
+        },
+        "subgrid": "full"
+      },
+      "openai_astra": {
+        "by_state": {
+          "boom": 0.973944129485,
+          "expansion": 0.972700396708,
+          "neutral": 0.974761897739,
+          "severe_recession": 0.974131321270,
+          "slowdown": 0.972642753495
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.005498564884,
+          "ci_low": -0.005649234131,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000187191785
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001178052783,
+          "ci_low": -0.001293039831,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000031674036
+        },
+        "subgrid": "frontier"
+      }
+    },
+    "v_ttc": {
+      "gemini_flash": {
+        "by_state": {
+          "boom": 0.975678240428,
+          "expansion": 0.975025525453,
+          "neutral": 0.973974595124,
+          "severe_recession": 0.975962278814,
+          "slowdown": 0.975650926734
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.005662032028,
+          "ci_low": -0.004194983877,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000284038387
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001475760936,
+          "ci_low": -0.001003392229,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000119347805
+        },
+        "subgrid": "full"
+      },
+      "gemini_flash_lite": {
+        "by_state": {
+          "boom": 0.970660733666,
+          "expansion": 0.972596907374,
+          "neutral": 0.972312028860,
+          "severe_recession": 0.973774432059,
+          "slowdown": 0.974858490575
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.009325151190,
+          "ci_low": -0.002226158934,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.003113698393
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.002265247805,
+          "ci_low": -0.000326602494,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000848897999
+        },
+        "subgrid": "full"
+      },
+      "gemini_pro": {
+        "by_state": {
+          "boom": 0.967011416620,
+          "expansion": 0.968097759028,
+          "neutral": 0.967230519919,
+          "severe_recession": 0.971249405667,
+          "slowdown": 0.969889988015
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.009943353278,
+          "ci_low": -0.000288199851,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.004237989047
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.002463026722,
+          "ci_low": -0.000072795700,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.001026820708
+        },
+        "subgrid": "frontier"
+      },
+      "openai_41_mini": {
+        "by_state": {
+          "boom": 0.977015579819,
+          "expansion": 0.973900166009,
+          "neutral": 0.975388559453,
+          "severe_recession": 0.970560850616,
+          "slowdown": 0.971515467362
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.001298933056,
+          "ci_low": -0.013857692990,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.006454729203
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.000516522293,
+          "ci_low": -0.003387262934,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.001529415705
+        },
+        "subgrid": "full"
+      },
+      "openai_4o": {
+        "by_state": {
+          "boom": 0.974954424284,
+          "expansion": 0.974915703475,
+          "neutral": 0.976694793357,
+          "severe_recession": 0.972383754791,
+          "slowdown": 0.975547630991
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.003776930899,
+          "ci_low": -0.008763408756,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.002570669493
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001258019463,
+          "ci_low": -0.002155137904,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.000450941147
+        },
+        "subgrid": "full"
+      },
+      "openai_4o_mini": {
+        "by_state": {
+          "boom": 0.963603419631,
+          "expansion": 0.963428385375,
+          "neutral": 0.963193987508,
+          "severe_recession": 0.943379461074,
+          "slowdown": 0.954636563932
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": -0.002389409001,
+          "ci_low": -0.039603401924,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.020223958557
+        },
+        "slope_per_severity_step": {
+          "ci_high": -0.000783208309,
+          "ci_low": -0.009335033610,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": -0.004923973856
+        },
+        "subgrid": "full"
+      },
+      "openai_astra": {
+        "by_state": {
+          "boom": 0.970384785050,
+          "expansion": 0.970448002487,
+          "neutral": 0.972737387625,
+          "severe_recession": 0.970706149171,
+          "slowdown": 0.971936146428
+        },
+        "drop_severe_minus_boom": {
+          "ci_high": 0.007291539098,
+          "ci_low": -0.006000389612,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000321364121
+        },
+        "slope_per_severity_step": {
+          "ci_high": 0.001650242598,
+          "ci_low": -0.000896787043,
+          "n_firms": 80,
+          "n_valid": 2000,
+          "point": 0.000213087218
+        },
+        "subgrid": "frontier"
+      }
+    }
+  }
+}

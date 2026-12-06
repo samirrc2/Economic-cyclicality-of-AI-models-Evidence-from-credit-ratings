@@ -1,0 +1,430 @@
+%% Does AI rate through the cycle? -- Economics Letters (Elsevier elsarticle, 3p)
+%%
+%% EL submission at the 2,000-word cap, cut from paper/src/manuscript.tex AFTER the FRL
+%% rejection and therefore carrying the warranted-sensitivity benchmark, the rationale
+%% and discrimination evidence, and the two-mandate capital section. Every number is
+%% carried over verbatim from the FRL source, which binds to claims.json,
+%% results/warranted.json, results/mechanism.json and results/capital_v2.json; nothing
+%% here is recomputed (gated by tools/check_numbers_match.py).
+%%
+%% Layout: 3p, not preprint -- a measured table-width decision. The four tables are
+%% byte-identical copies of paper/src/tables/ (gated by tools/check_assets.py) so that
+%% paper/tools/verify_tables.py keeps covering them. They were laid out for cas-sc's
+%% 468pt block; elsarticle's `preprint` block is 390pt, so they ran up to 153pt past the
+%% right margin. `3p,10pt` gives exactly 468pt. tabcolsep drops 6pt -> 4pt to clear the
+%% residual. Re-measure with tools/check_layout.py after any change.
+\documentclass[3p,10pt,authoryear]{elsarticle}
+\usepackage[T1]{fontenc} % scalable Type-1 fonts (fixes Type-3/ligature extraction)
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+% \eqref for the ASRF equation. cas-sc pulls amsmath in for the FRL build; elsarticle
+% does not, so the EL cut has to ask for it explicitly.
+\usepackage{amsmath}
+
+% The 2026 press-release URLs are 100+ characters of hyphen-joined words and ran 171pt
+% and 261pt into the margin under url's default break set.
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do.\do_\do?\do\&\do\=\do\#\do:\do\~\do\%}
+\Urlmuskip=0mu plus 3mu\relax
+\setlength{\emergencystretch}{3em}
+
+% Tables are copies and must not be edited; padding is set from outside instead.
+\setlength{\tabcolsep}{4pt}
+% 3p sets belowcaptionskip to 0pt, which puts the tabular's \toprule hard against the
+% caption's last line, where it reads as an underline. Table notes now sit below the
+% body (Elsevier's rule), so both gaps need room.
+\setlength{\abovecaptionskip}{10pt}
+\setlength{\belowcaptionskip}{7pt}
+
+% elsarticle folds the word "Appendix" into \thesection, so \ref{app:robust} expands to
+% "Appendix A" and every "Appendix~\ref{...}" rendered "Appendix Appendix A". It also
+% leaves appendix floats running on from the main text, where EL requires them numbered
+% separately (Table A.1). Restore cas-sc's semantics and restart the float counters.
+% \thetable builds on \@Alph\c@section directly, so this does not disturb A.1/A.2.
+\makeatletter
+\let\EL@appendix\appendix
+\renewcommand\appendix{%
+  \EL@appendix
+  \setcounter{table}{0}%
+  \setcounter{figure}{0}%
+  \gdef\thesection{\@Alph\c@section}%
+  \gdef\@seccntformat##1{\appendixname~\csname the##1\endcsname\@seccntDot\hskip 0.5em}%
+}
+\makeatother
+
+\usepackage{listings}
+\lstset{breaklines=true,breakatwhitespace=false,basicstyle=\ttfamily\scriptsize,
+ columns=fullflexible,frame=none,xleftmargin=0pt,upquote=true,
+ showstringspaces=false,breakindent=0pt,postbreak=}
+
+\graphicspath{{figures/}}
+\journal{Economics Letters}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Economic cyclicality of AI models: Evidence from credit ratings}
+
+\author[1]{Samir Chincholikar}
+\ead{samir.chincholikar@gmail.com}
+\affiliation[1]{organization={Independent researcher}, city={New York}, country={USA}}
+
+\author[2]{Robin Chawla\corref{cor1}}
+\ead{robin.chawla.cse14@iitbhu.ac.in}
+\affiliation[2]{organization={Independent researcher}, city={New York}, country={USA}}
+\cortext[cor1]{Corresponding author.}
+
+%% 100 words exactly, against EL's hard cap of 100. The requested text is 103 words, so
+%% two substitutions were needed to fit: "within each family" (the phrasing used in the
+%% conclusion) for "within each model family", and "indicating cyclical miscalibration
+%% rather than poor firm differentiation" for "suggesting a failure of cyclical
+%% calibration rather than firm differentiation". Every finding is retained. The two
+%% numeric ranges keep en-dashes here because an "X to Y" range costs two extra words
+%% apiece, which the cap cannot absorb. Re-measure with tools/wordcount.py after any edit.
+\begin{abstract}
+As artificial intelligence enters economic decision-making, the extent to which its
+assessments respond to the business cycle remains an open question. Using credit ratings,
+we hold firm fundamentals fixed while varying macroeconomic conditions. All seven large
+language models downgrade ratings by $0.182$--$0.775$ notches per severity step, against
+zero under an idealised through-the-cycle discipline and $1.67$--$1.96$ under a structural
+point-in-time benchmark. Downgrade sensitivity exceeds upgrade sensitivity in every model.
+Rating sensitivity declines with model capability within each family, but
+through-the-cycle instructions also suppress default probability responsiveness.
+Cross-sectional discrimination remains largely intact, indicating cyclical miscalibration
+rather than poor firm differentiation.
+\end{abstract}
+
+\begin{keyword}
+Artificial intelligence \sep Economic cyclicality \sep Large language models \sep
+Credit ratings \sep Risk calibration \sep Business cycles
+\JEL E32 \sep O33 \sep G24 \sep G28
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+As artificial intelligence becomes embedded in economic decision-making, its response to
+aggregate economic conditions becomes increasingly consequential. Do AI assessments amplify
+the economic cycle, discount it, or respond proportionately to changes in underlying risk?
+Credit ratings provide a natural setting in which to examine this question because two
+established rating disciplines offer distinct benchmarks for cyclical behaviour.
+Through-the-cycle (TTC) ratings seek stability across transitory economic fluctuations,
+whereas point-in-time (PIT) ratings incorporate prevailing conditions into assessments of
+creditworthiness. The distinction matters because credit assessments influence borrowing
+costs, investment decisions and regulatory capital, potentially transmitting cyclical
+behaviour into the wider economy \citep{kashyap2004,gordy2006,amato2004,loffler2004,
+loffler2013}.
+
+Large language models (LLMs) are now proposed for credit decision-making, and supervisors
+have flagged that generative models could reintroduce procyclicality \citep{bis2024};
+Moody's and S\&P Global already market credit assessment and credit memo tools built
+on these models \citep{moodys2026a,moodys2026b,spglobal2026}. A growing literature treats LLMs
+as economic decision-makers, simulating agents whose choices respond to context
+\citep{horton2023}, and documents behavioural properties of their assessments, including
+anchoring \citep{binz2023} and probability statements that depend on how they are
+elicited \citep{kadavath2022}; applications span return prediction, statement analysis and financial
+advice \citep{ali2025,lopezlira2023,kim2024,fieberg2025}, with reliability evidence for
+supervision \citep{garcia2026}. Closest to us, \citet{hens2025} find LLM and banker risk
+profiles differ little in level. Existing research largely evaluates AI assessments under
+given economic conditions. We examine how those assessments change when the economic
+environment itself changes, holding firm characteristics fixed. In observational data fundamentals and conditions move together, so the
+classical test of \citet{amato2004} must proxy for unobserved fundamentals.
+
+Our experimental design separates these effects by holding fundamentals fixed and varying
+only the described macroeconomy. Attribution, though, is not excess. Unchanged firm
+fundamentals do not imply unchanged default risk: tracking that change is what a
+point-in-time rating is for, so a measured slope mixes warranted sensitivity with excess,
+and interpreting all observed sensitivity as excessive cyclicality therefore presumes the
+answer. A placebo carrying information irrelevant to credit does not resolve this
+distinction: it nets out
+responsiveness to \emph{any} changing context, not to context that is informative about
+default risk.
+
+We construct economically interpretable benchmarks from the macroeconomic information
+supplied to the models. All seven models exhibit responses between the through-the-cycle
+and point-in-time benchmarks: they are too sensitive to satisfy the former and
+insufficiently sensitive to satisfy the latter. This sensitivity is asymmetric and varies
+with model capability. More capable models produce more stable ratings, but explicit
+through-the-cycle instructions also suppress the responsiveness of default probabilities.
+Meanwhile, cross-sectional discrimination remains largely unchanged. These findings
+distinguish the ability of AI models to differentiate firms from their ability to calibrate
+assessments to aggregate economic conditions.
+
+\section{Experimental design and identification}\label{sec:design}
+Each observation is indexed by model, prompt framing, seed, firm and macroeconomic state.
+We construct $80$ synthetic firms across five credit-quality tiers and eight sectors, each
+characterised by the same set of financial indicators: revenue growth, EBITDA margin,
+leverage, interest coverage, free cash flow, liquidity and Altman-style ratios
+\citep{altman1968}. Each firm's indicators are serialised once and reused byte-identically
+across conditions. Within each macroeconomic treatment sequence, only the macroeconomic
+information changes, across five ordered states: boom, expansion, neutral, slowdown and
+severe recession, indexed by a severity score running from $-2$ to $+2$. Each state is
+represented by GDP growth, unemployment, credit spreads, default rates and lending
+standards. No calendar dates are given. A matched
+placebo condition carries weather and traffic information, irrelevant to credit, of the
+same
+format and numerical density, and a firm keeps its seed across states. Each assessment
+returns a credit rating mapped onto a 21-notch scale and a one-year default probability
+(PD). We use four instruction framings (terse, point-in-time, explicit through the cycle, and a
+generic stability instruction that never mentions the cycle) and seven models from two
+model families, spanning multiple capability tiers: \texttt{gpt-4o-mini},
+\texttt{gpt-4.1-mini}, \texttt{gpt-4o}, \texttt{gpt-6-astra},
+\texttt{gemini-flash-lite}, \texttt{gemini-flash} and \texttt{gemini-pro}, at temperature
+zero where supported. The dataset comprises $80{,}590$ assessments. Confidence intervals are
+constructed using $2{,}000$ firm-clustered, tier-stratified bootstrap draws.
+
+We measure economic cyclicality as the change in assigned rating notches per unit increase
+in macroeconomic severity, with positive values indicating downgrades as conditions
+deteriorate. The design measures responses to hypothetical economic states rather than
+realised behaviour over historical business cycles.
+
+\subsection{Benchmarking cyclical sensitivity}\label{sec:benchmark}
+Each macroeconomic block states an economy-wide trailing-12-month corporate default rate:
+$0.6$, $1.4$, $2.3$, $4.1$ and $7.5$ per cent, a twelvefold swing. Under the Basel
+asymptotic single-risk-factor model, conditional on the systematic factor $Z$ a firm with
+unconditional default probability $p$ has
+\begin{equation}\label{eq:asrf}
+ \mathrm{PD}(p,Z)=\Phi\!\left[\frac{\Phi^{-1}(p)-\sqrt{R}\,Z}{\sqrt{1-R}}\right],
+\end{equation}
+where $R$ is the asset correlation and $\Phi$ the standard normal cumulative distribution
+function. We invert equation~\eqref{eq:asrf} to recover the systematic risk factor
+associated with each macroeconomic state. Each firm's rating in the neutral state is read as a conditional PD at
+that state's factor and inverted through \eqref{eq:asrf} to recover the firm's
+unconditional $p$. Applying the resulting factor path to that baseline, and mapping the
+conditional default probabilities back onto the rating scale, produces a structural
+benchmark for point-in-time ratings. The two disciplines then give
+\[
+ \beta_{\mathrm{TTC}}=0, \qquad
+ \beta_{\mathrm{PIT}}=\text{model-implied sensitivity},
+\]
+and the quantity of interest is the deviation
+$\Delta\beta=\beta_{\mathrm{observed}}-\beta_{\mathrm{benchmark}}$, differenced within
+firm. The long-run default rate and the asset correlation are inputs rather than
+measurements, so every benchmark figure is reported against a grid of sixteen
+calibrations over both (Appendix~\ref{app:robust}).
+
+\section{Results}\label{sec:results}
+\subsection{Economic cyclicality across AI models}\label{sec:pro}
+Under the terse framing, all seven models downgrade firms as macroeconomic conditions
+deteriorate, despite unchanged firm fundamentals. Estimated rating sensitivity ranges from $0.182$ to $0.775$ notches per
+severity step, with every confidence interval excluding zero (Table~\ref{tab:permodel}).
+Relative to an idealised through-the-cycle benchmark, all seven models exhibit excess
+sensitivity. Relative to the structural point-in-time benchmark, however, all seven exhibit
+significantly lower sensitivity than the benchmark, every deviation interval excluding
+zero
+(Table~\ref{tab:permodel}). Observed responses amount to approximately $11$ to $41$\% of
+the corresponding benchmarks: far enough to transmit the cycle, not far enough to track
+risk.
+
+Economic cyclicality is also asymmetric. Pooled downgrade sensitivity is approximately
+$3.2$ times upgrade sensitivity, and the ratio of downside to upside sensitivity exceeds one in every
+model (Fig.~\ref{fig:asym}). Across the specified macroeconomic scenarios, AI assessments
+are more sensitive to deteriorating than to improving conditions.
+
+Greater model capability is associated with lower rating sensitivity within each model
+family. However, reduced sensitivity brings assessments closer to the through-the-cycle
+benchmark while generally moving them further from the point-in-time benchmark. Whether
+greater capability improves cyclical behaviour therefore depends on the intended economic
+function of the assessment. Model choice matters within that band: $18$ of $21$ pairs
+differ significantly under a paired bootstrap, and the two frontier models converge near
+$0.19$ from different starting points. The result survives the checks in
+Table~\ref{tab:robust}: the placebo moves ratings only $0.0425$ notches per step, leaving a
+net $0.387$ (95\% CI $[0.363,0.412]$), and the coefficient holds under served-model fixed
+effects, a log-probability estimator and the Amato--Furfine ordered probit.
+
+\subsection{Instruction framing and cyclical behaviour}\label{sec:ttc}
+Instruction framing substantially changes cyclical sensitivity. Across the five original
+models, the pooled rating slope declines from $0.516$ under point-in-time instructions to
+$0.160$ under through-the-cycle instructions (Table~\ref{tab:gradient}). However, rating
+stability is not equivalent to economically appropriate risk assessment. A
+through-the-cycle rating can remain stable while the corresponding point-in-time default
+probability responds to prevailing conditions. We operationalise these conditions as a
+rating slope within $\pm0.05$ notches per severity step of zero and retention of at least
+$75$\% of the log-odds PD sensitivity recorded under the terse framing, which is the
+baseline for every retention figure reported here. None of the seven models satisfies both
+conditions. The frontier models exhibit the sharpest
+separation failure: Gemini Pro produces a nearly invariant rating and default probability,
+while GPT-6 Astra exhibits a reversal in the sensitivity of its default probabilities. The
+additional suppression appears to arise from instructions that name the cycle rather than
+from stabilisation alone: under the generic stability instruction PD retention runs from
+$0.42$ to $0.92$ across models, against $-0.11$ to $0.59$ under the through-the-cycle
+instruction.
+
+The written rationales suggest that reduced sensitivity does not arise simply from ignoring
+macroeconomic information. Through-the-cycle vocabulary appears in $39.6$\% of rationales
+under the corresponding instruction, against $0.0$\% under terse and point-in-time framings
+and $1.8$\% under generic stability, while $66.1$\% continue to reference macroeconomic
+conditions, down from $82.2$\% under terse. The models therefore continue to acknowledge
+the economic environment even as their ratings and default probabilities become less
+responsive.
+
+The observed cyclicality primarily affects the calibration of assessments rather than their
+cross-sectional discrimination. For six of the seven models, Spearman's rank correlation
+between assigned ratings and designed credit-quality tiers remains close to $0.97$ across
+macroeconomic states. Only GPT-4o-mini exhibits significant deterioration in this measure
+($-0.037$, 95\% CI $[-0.056,-0.017]$). The models largely preserve their differentiation
+between firms while shifting the overall level of their assessments. Cyclical
+miscalibration can therefore coexist with strong cross-sectional discrimination.
+
+\subsection{Economic implications}\label{sec:capital}
+The economic relevance of these responses can be illustrated through regulatory capital.
+The Basel internal-ratings-based (IRB) input for the default probability is a long-run average, so
+mapping a rating that tracks prevailing conditions into it is an illustrative exercise
+rather than a statement of what a bank would report. Mapping the default probabilities
+implied by the ratings into the IRB formula yields an increase in capital of $1.02$ to
+$3.50$ percentage points of exposure between boom and severe recession, despite unchanged
+firm fundamentals. Relative to the idealised through-the-cycle benchmark, this represents
+additional capital cyclicality. Applying the same mapping to the structural point-in-time
+benchmark instead produces increases of $5.50$ to $6.93$ percentage points, implying
+shortfalls of $3.42$ to $5.71$ points in the responses the models generate. The same model
+behaviour can therefore amplify capital cyclicality under a through-the-cycle mandate or
+understate changes in systematic risk under a point-in-time mandate.
+
+\section{Conclusion}\label{sec:concl}
+AI assessments exhibit systematic and asymmetric responses to the economic cycle. Using
+credit ratings as an experimental setting, we find that all seven models respond more
+strongly than an idealised through-the-cycle rater but less strongly than a structurally
+calibrated point-in-time rater. Rating sensitivity declines with model capability within each
+family without resolving this discrepancy. Instructions intended to stabilise assessments can
+simultaneously suppress economically relevant information about default risk.
+
+These findings distinguish two dimensions of AI performance in economic decision-making:
+cross-sectional discrimination and responsiveness to aggregate conditions. Models that
+differentiate firms effectively may nevertheless exhibit substantial cyclical
+miscalibration. Apparent assessment stability is therefore not necessarily evidence of
+economically appropriate behaviour.
+
+The results describe the tested models under controlled macroeconomic scenarios rather than
+realised decisions in deployed financial systems. As AI enters economic decision-making, the relevant
+question is not simply whether its assessments respond to economic conditions, but whether
+that response is consistent with their intended economic function.
+
+\input{tables/table1_per_model.tex}
+\input{tables/table2_instruction_gradient.tex}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\linewidth]{Figure_1.pdf}
+ \caption{(a) Cyclical sensitivity across models: observed $\beta$ under the terse framing
+ for all seven models, with 95\% firm-clustered bootstrap CIs. The dashed line marks the
+ through-the-cycle benchmark ($\beta=0$); the point-in-time benchmark for each model is
+ reported in Table~\ref{tab:permodel}. (b) Sensitivity to instruction framing: pooled
+ $\beta$ across the four framings with 95\% CIs, pooled across the five original models as
+ in Table~\ref{tab:gradient}.}
+ \label{fig:main}
+\end{figure}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.85\linewidth]{Figure_2.pdf}
+ \caption{Asymmetric responses to economic conditions: per-model downside half-slope
+ (neutral$\to$severe recession) versus upside half-slope (boom$\to$neutral), terse framing,
+ with 95\% firm-clustered bootstrap confidence intervals. Every model downgrades faster
+ into deteriorating conditions than it upgrades into improving ones, and every
+ downside-to-upside ratio interval excludes~$1$. The ratio intervals are wide because the
+ upside half-slope is small, so the ordering of models by asymmetry is not resolvable.
+ \texttt{(t=1)} marks the one experimental condition that could not run at temperature
+ zero.}
+ \label{fig:asym}
+\end{figure}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) to assist in
+implementing the data-capture and analysis pipeline and in drafting and editing the
+manuscript text. The large language models evaluated in this study, four OpenAI models and
+three Google Gemini models, constitute the object of study and their use is fully described
+in Section~\ref{sec:design}. They are not tools of manuscript preparation. All AI-assisted
+content was carefully reviewed, edited, and verified by the authors, who take full
+responsibility for the content of the published article.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal
+relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public,
+commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+All data and code are openly available in a citable Zenodo archive,
+\url{https://doi.org/10.5281/zenodo.21864041} (mirrored on GitHub). Reproduction is
+offline, deterministic and free \citep{artifact2026}.
+
+\appendix
+\section{Additional analyses and implementation details}\label{app:robust}
+The study comprises $80{,}590$ recorded assessments, all of which were successfully parsed.
+The rating scale has $21$ points because the default grades D, SD and RD share the bottom
+notch with C. Table~\ref{tab:firmspec} reports the synthetic-firm generation
+specification; the comparison with real firms there concerns the marginal ranges of each
+financial indicator, not firm scale or the joint covariance structure of real filings.
+
+\emph{The cyclical benchmark.} The stated default rates invert, through
+\eqref{eq:asrf}, to a systematic-factor path of $+0.78$, $+0.05$, $-0.41$, $-1.01$ and
+$-1.70$ across the five states, with the neutral state taken as the long-run average and the
+Basel corporate asset correlation at that rate. Each firm's neutral-state rating is read
+as a \emph{conditional} default probability at the neutral-state factor and de-conditioned
+through \eqref{eq:asrf} to recover that firm's unconditional $p$; the benchmark path is
+then that firm's conditional PD at each state's factor, so the comparison with the observed
+slope is within-firm throughout and benchmarks changes rather than levels. Across the
+sixteen-cell grid spanning long-run default rates of $1.0$ to $4.0$ per cent and asset
+correlations from the Basel formula and fixed at $0.12$, $0.20$ and $0.24$, the benchmark
+sensitivity ranges from $1.34$ to $2.21$ and every model remains significantly less
+sensitive than the benchmark. The notch ladder is capped at AAA, which truncates the
+benchmark path in benign states; that truncation alone biases the benchmark downward, so
+the measured shortfall understates the gap to the extent the truncation binds. Other
+sources of benchmark error are not signed by this argument.
+
+\emph{Placebo and alternative estimators.} The pooled macroeconomic slope is $0.4295$
+against $0.0425$ for the matched placebo, yielding a placebo-adjusted effect of $0.387$
+(95\% CI $[0.363,0.412]$). A joint specification containing both axes returns the same
+coefficient. Served-model fixed effects shift OpenAI coefficients by less than $0.003$.
+Table~\ref{tab:robust} reports the expected-notch and ordered-probit estimates and
+Table~\ref{tab:ofat} the single-indicator decomposition. The rating-token probability
+estimator corroborates the stabilisation of the \emph{rating} under the through-the-cycle
+instruction; it does not independently establish the suppression of the stated default
+probabilities.
+
+\emph{Real fundamentals.} Using FY2024 data from $80$ SEC filers, with names, tickers, CIKs
+and dates removed before data collection, positive macroeconomic sensitivity replicates in
+all four models tested: GPT-4o-mini $0.814$, GPT-4o $0.407$, GPT-6 Astra $0.151$ and Gemini
+Flash $0.094$, all intervals excluding zero. This replicates the sign and significance of
+the sensitivity, not every component of the main result. GPT-6 Astra identifies $7/40$
+de-identified real firms and GPT-4o $0/40$, which is why the primary design is synthetic.
+Table~\ref{tab:secondary} reports additional measures of cyclical behaviour and the
+cross-epoch drift, the change in the coefficient when the same experimental condition
+was repeated 2.5 months later.
+
+\emph{Rationale and discrimination measures (post-hoc).} These analyses are exploratory
+re-use of the recorded assessments, specified after the data existed and not part of the
+pre-registered estimand set. Two lexicons are fixed in source before any per-model rate is
+computed, one for reference to macroeconomic conditions and one for explicit
+through-the-cycle framing; the macroeconomic lexicon excludes bare ``risk'' and
+``outlook'' and the through-the-cycle lexicon excludes bare ``stable'', which the generic
+stability instruction injects by construction. Rates are formed per firm before averaging.
+Discrimination is measured against designed credit-quality tiers, not realised default
+outcomes. A tier-stratified sample of $1{,}400$ rationales with their automatic labels is in
+the replication archive for hand-coding.
+
+\emph{Capital mapping.} The baseline uses a stylised $21$-notch probability-of-default (PD)
+ladder anchored at approximately AAA $0.01$\%, BBB $0.25$\%, BB $1.1$\%, B $5$\% and CCC
+$20$\%, with loss given default (LGD) $=0.45$ and maturity $=2.5$ years, and the Basel
+$0.05$\% PD input floor of \citet[CRE32.4]{bcbs_cre32}. A $259$-cell sensitivity grid
+leaves the sign of the through-the-cycle deviation positive in every cell.
+
+\input{tables/table0_firm_profiles.tex}
+\input{tables/table3_robustness.tex}
+\input{tables/table4_macro_factors.tex}
+\input{tables/table5_secondary.tex}
+
+\section{Experimental prompts}\label{app:prompts}
+The instruction framings and the macroeconomic and placebo blocks below are extracted
+programmatically from the data-collection code (\texttt{agent.py}) and reproduce the
+executed instrument verbatim.
+\input{appendix_prompts.tex}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

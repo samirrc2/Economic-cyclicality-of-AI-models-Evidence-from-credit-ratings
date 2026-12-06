@@ -1,0 +1,691 @@
+{
+  "meta": {
+    "baseline_M": 2.500000000000,
+    "baseline_lgd": 0.450000000000,
+    "caveat": "Stylised proxy for the economic logic, not the regulatory framework in full (no SME or firm-size adjustment, no scaling factor). Direction robust, magnitude assumption-dependent.",
+    "convention_note": "The IRB PD input is a long-run average under the regulation's intent. Feeding a point-in-time rating into it is the most capital-cyclical convention available and is reported as such, not as the neutral default.",
+    "draws": 2000,
+    "estimand": "boom -> severe recession change in IRB capital requirement, pp of exposure, under each mandate",
+    "seed": 4242,
+    "variant": "v_terse"
+  },
+  "per_model": {
+    "gemini_flash": {
+      "gap_range_pp": [
+        -8.227391348292,
+        -3.325765499352
+      ],
+      "gap_sign_stable": true,
+      "n_firms": 80,
+      "pit_mandate_gap_pp": {
+        "ci_high": -5.177943231860,
+        "ci_low": -5.692792584602,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": -5.431858972350
+      },
+      "pit_mandate_warranted_pp": {
+        "ci_high": 6.715399546246,
+        "ci_low": 6.358952699245,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 6.556969130838
+      },
+      "sensitivity_lgd_maturity": [
+        {
+          "M": 1.000000000000,
+          "gap_pp": -3.325765499352,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.718209820146,
+          "warranted_pp": 4.043975319498
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -3.621239314900,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.750073438992,
+          "warranted_pp": 4.371312753892
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -4.113695674146,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.803179470402,
+          "warranted_pp": 4.916875144548
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -4.988648249028,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.077314730219,
+          "warranted_pp": 6.065962979247
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -5.431858972350,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.125110158488,
+          "warranted_pp": 6.556969130838
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -6.170543511219,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.204769205603,
+          "warranted_pp": 7.375312716822
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -6.651530998705,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.436419640292,
+          "warranted_pp": 8.087950638996
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -7.242478629800,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.500146877984,
+          "warranted_pp": 8.742625507784
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -8.227391348292,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.606358940804,
+          "warranted_pp": 9.833750289096
+        }
+      ],
+      "subgrid": "full",
+      "ttc_mandate_excess_pp": {
+        "ci_high": 1.320834649733,
+        "ci_low": 0.929938214482,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 1.125110158488
+      }
+    },
+    "gemini_flash_lite": {
+      "gap_range_pp": [
+        -6.510084815058,
+        -2.651944776534
+      ],
+      "gap_sign_stable": true,
+      "n_firms": 80,
+      "pit_mandate_gap_pp": {
+        "ci_high": -4.133236372294,
+        "ci_low": -4.501565643282,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": -4.317159582235
+      },
+      "pit_mandate_warranted_pp": {
+        "ci_high": 5.614088152326,
+        "ci_low": 5.393008457035,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 5.502856245214
+      },
+      "sensitivity_lgd_maturity": [
+        {
+          "M": 1.000000000000,
+          "gap_pp": -2.651944776534,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.737805009371,
+          "warranted_pp": 3.389749785904
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -2.878106388157,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.790464441986,
+          "warranted_pp": 3.668570830143
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -3.255042407529,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.878230163010,
+          "warranted_pp": 4.133272570539
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -3.977917164800,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.106707514056,
+          "warranted_pp": 5.084624678857
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -4.317159582235,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.185696662978,
+          "warranted_pp": 5.502856245214
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -4.882563611294,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.317345244516,
+          "warranted_pp": 6.199908855809
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -5.303889553067,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.475610018742,
+          "warranted_pp": 6.779499571809
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -5.756212776314,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.580928883971,
+          "warranted_pp": 7.337141660285
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -6.510084815058,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.756460326021,
+          "warranted_pp": 8.266545141079
+        }
+      ],
+      "subgrid": "full",
+      "ttc_mandate_excess_pp": {
+        "ci_high": 1.340415164200,
+        "ci_low": 1.026168750954,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 1.185696662978
+      }
+    },
+    "gemini_pro": {
+      "gap_range_pp": [
+        -7.301734874234,
+        -2.882642540271
+      ],
+      "gap_sign_stable": true,
+      "n_firms": 80,
+      "pit_mandate_gap_pp": {
+        "ci_high": -4.494346437290,
+        "ci_low": -5.006074876807,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": -4.756090314882
+      },
+      "pit_mandate_warranted_pp": {
+        "ci_high": 5.996992889216,
+        "ci_low": 5.565401199733,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 5.774448043469
+      },
+      "sensitivity_lgd_maturity": [
+        {
+          "M": 1.000000000000,
+          "gap_pp": -2.882642540271,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.683476979909,
+          "warranted_pp": 3.566119520180
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -3.170726876588,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.678905152392,
+          "warranted_pp": 3.849632028980
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -3.650867437117,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.671285439862,
+          "warranted_pp": 4.322152876979
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -4.323963810406,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.025215469864,
+          "warranted_pp": 5.349179280270
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -4.756090314882,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.018357728587,
+          "warranted_pp": 5.774448043469
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -5.476301155676,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.006928159793,
+          "warranted_pp": 6.483229315469
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -5.765285080541,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.366953959819,
+          "warranted_pp": 7.132239040360
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -6.341453753176,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.357810304783,
+          "warranted_pp": 7.699264057959
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -7.301734874234,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.342570879724,
+          "warranted_pp": 8.644305753958
+        }
+      ],
+      "subgrid": "frontier",
+      "ttc_mandate_excess_pp": {
+        "ci_high": 1.223679628184,
+        "ci_low": 0.822610039781,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 1.018357728587
+      }
+    },
+    "openai_41_mini": {
+      "gap_range_pp": [
+        -7.031273479308,
+        -2.573893232649
+      ],
+      "gap_sign_stable": true,
+      "n_firms": 80,
+      "pit_mandate_gap_pp": {
+        "ci_high": -4.031737215990,
+        "ci_low": -4.748357005137,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": -4.390570571663
+      },
+      "pit_mandate_warranted_pp": {
+        "ci_high": 6.693332955445,
+        "ci_low": 6.312450863117,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 6.509355007271
+      },
+      "sensitivity_lgd_maturity": [
+        {
+          "M": 1.000000000000,
+          "gap_pp": -2.573893232649,
+          "lgd": 0.300000000000,
+          "observed_pp": 1.324278370493,
+          "warranted_pp": 3.898171603141
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -2.927047047776,
+          "lgd": 0.300000000000,
+          "observed_pp": 1.412522957072,
+          "warranted_pp": 4.339570004847
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -3.515636739654,
+          "lgd": 0.300000000000,
+          "observed_pp": 1.559597268037,
+          "warranted_pp": 5.075234007691
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -3.860839848973,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.986417555739,
+          "warranted_pp": 5.847257404712
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -4.390570571663,
+          "lgd": 0.450000000000,
+          "observed_pp": 2.118784435608,
+          "warranted_pp": 6.509355007271
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -5.273455109481,
+          "lgd": 0.450000000000,
+          "observed_pp": 2.339395902056,
+          "warranted_pp": 7.612851011536
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -5.147786465297,
+          "lgd": 0.600000000000,
+          "observed_pp": 2.648556740985,
+          "warranted_pp": 7.796343206283
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -5.854094095551,
+          "lgd": 0.600000000000,
+          "observed_pp": 2.825045914144,
+          "warranted_pp": 8.679140009695
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -7.031273479308,
+          "lgd": 0.600000000000,
+          "observed_pp": 3.119194536074,
+          "warranted_pp": 10.150468015382
+        }
+      ],
+      "subgrid": "full",
+      "ttc_mandate_excess_pp": {
+        "ci_high": 2.486745144227,
+        "ci_low": 1.748578646729,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 2.118784435608
+      }
+    },
+    "openai_4o": {
+      "gap_range_pp": [
+        -7.224591327284,
+        -2.973005505047
+      ],
+      "gap_sign_stable": true,
+      "n_firms": 80,
+      "pit_mandate_gap_pp": {
+        "ci_high": -4.641764908426,
+        "ci_low": -5.000343024950,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": -4.819108971780
+      },
+      "pit_mandate_warranted_pp": {
+        "ci_high": 6.353682661339,
+        "ci_low": 6.055718678533,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 6.198764592715
+      },
+      "sensitivity_lgd_maturity": [
+        {
+          "M": 1.000000000000,
+          "gap_pp": -2.973005505047,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.847487168868,
+          "warranted_pp": 3.820492673915
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -3.212739314520,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.919770413957,
+          "warranted_pp": 4.132509728476
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -3.612295663642,
+          "lgd": 0.300000000000,
+          "observed_pp": 1.040242489103,
+          "warranted_pp": 4.652538152745
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -4.459508257570,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.271230753303,
+          "warranted_pp": 5.730739010873
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -4.819108971780,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.379655620935,
+          "warranted_pp": 6.198764592715
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -5.418443495463,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.560363733655,
+          "warranted_pp": 6.978807229118
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -5.946011010093,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.694974337737,
+          "warranted_pp": 7.640985347830
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -6.425478629040,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.839540827913,
+          "warranted_pp": 8.265019456953
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -7.224591327284,
+          "lgd": 0.600000000000,
+          "observed_pp": 2.080484978207,
+          "warranted_pp": 9.305076305491
+        }
+      ],
+      "subgrid": "full",
+      "ttc_mandate_excess_pp": {
+        "ci_high": 1.610338295517,
+        "ci_low": 1.190451188219,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 1.379655620935
+      }
+    },
+    "openai_4o_mini": {
+      "gap_range_pp": [
+        -5.459720123591,
+        -2.014307012457
+      ],
+      "gap_sign_stable": true,
+      "n_firms": 80,
+      "pit_mandate_gap_pp": {
+        "ci_high": -2.783229770458,
+        "ci_low": -3.990051538831,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": -3.423959108938
+      },
+      "pit_mandate_warranted_pp": {
+        "ci_high": 7.102195353927,
+        "ci_low": 6.640336016562,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 6.928107075899
+      },
+      "sensitivity_lgd_maturity": [
+        {
+          "M": 1.000000000000,
+          "gap_pp": -2.014307012457,
+          "lgd": 0.300000000000,
+          "observed_pp": 2.189837882756,
+          "warranted_pp": 4.204144895213
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -2.282639405959,
+          "lgd": 0.300000000000,
+          "observed_pp": 2.336098644641,
+          "warranted_pp": 4.618738050600
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -2.729860061796,
+          "lgd": 0.300000000000,
+          "observed_pp": 2.579866581116,
+          "warranted_pp": 5.309726642911
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -3.021460518685,
+          "lgd": 0.450000000000,
+          "observed_pp": 3.284756824133,
+          "warranted_pp": 6.306217342819
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -3.423959108938,
+          "lgd": 0.450000000000,
+          "observed_pp": 3.504147966961,
+          "warranted_pp": 6.928107075899
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -4.094790092694,
+          "lgd": 0.450000000000,
+          "observed_pp": 3.869799871673,
+          "warranted_pp": 7.964589964367
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -4.028614024914,
+          "lgd": 0.600000000000,
+          "observed_pp": 4.379675765511,
+          "warranted_pp": 8.408289790425
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -4.565278811918,
+          "lgd": 0.600000000000,
+          "observed_pp": 4.672197289281,
+          "warranted_pp": 9.237476101199
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -5.459720123591,
+          "lgd": 0.600000000000,
+          "observed_pp": 5.159733162231,
+          "warranted_pp": 10.619453285822
+        }
+      ],
+      "subgrid": "full",
+      "ttc_mandate_excess_pp": {
+        "ci_high": 4.037507410621,
+        "ci_low": 2.977049072671,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 3.504147966961
+      }
+    },
+    "openai_astra": {
+      "gap_range_pp": [
+        -8.587284158230,
+        -3.513059413663
+      ],
+      "gap_sign_stable": true,
+      "n_firms": 80,
+      "pit_mandate_gap_pp": {
+        "ci_high": -5.511609279079,
+        "ci_low": -5.888088715836,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": -5.708666869811
+      },
+      "pit_mandate_warranted_pp": {
+        "ci_high": 6.838544887837,
+        "ci_low": 6.613524229444,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 6.732638439012
+      },
+      "sensitivity_lgd_maturity": [
+        {
+          "M": 1.000000000000,
+          "gap_pp": -3.513059413663,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.647410743582,
+          "warranted_pp": 4.160470157245
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -3.805777913207,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.682647712801,
+          "warranted_pp": 4.488425626008
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -4.293642079115,
+          "lgd": 0.300000000000,
+          "observed_pp": 0.741375994831,
+          "warranted_pp": 5.035018073946
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -5.269589120494,
+          "lgd": 0.450000000000,
+          "observed_pp": 0.971116115373,
+          "warranted_pp": 6.240705235867
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -5.708666869811,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.023971569201,
+          "warranted_pp": 6.732638439012
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -6.440463118672,
+          "lgd": 0.450000000000,
+          "observed_pp": 1.112063992247,
+          "warranted_pp": 7.552527110919
+        },
+        {
+          "M": 1.000000000000,
+          "gap_pp": -7.026118827325,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.294821487165,
+          "warranted_pp": 8.320940314490
+        },
+        {
+          "M": 2.500000000000,
+          "gap_pp": -7.611555826414,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.365295425601,
+          "warranted_pp": 8.976851252016
+        },
+        {
+          "M": 5.000000000000,
+          "gap_pp": -8.587284158230,
+          "lgd": 0.600000000000,
+          "observed_pp": 1.482751989663,
+          "warranted_pp": 10.070036147893
+        }
+      ],
+      "subgrid": "frontier",
+      "ttc_mandate_excess_pp": {
+        "ci_high": 1.177324970135,
+        "ci_low": 0.875038359770,
+        "n_firms": 80,
+        "n_valid": 2000,
+        "point": 1.023971569201
+      }
+    }
+  },
+  "summary": {
+    "all_shortfall_vs_pit": true,
+    "n_models": 7,
+    "pit_mandate_gap_range_pp": [
+      -5.708666869811,
+      -3.423959108938
+    ],
+    "ttc_mandate_excess_range_pp": [
+      1.018357728587,
+      3.504147966961
+    ]
+  }
+}

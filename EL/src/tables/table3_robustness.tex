@@ -1,0 +1,21 @@
+\begin{table}[t]\centering\small
+\caption{Alternative estimators for the terse-framing coefficient.}
+\label{tab:robust}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & $\beta$ & Net & Exp-n. terse & Exp-n. TTC & Probit \\
+\midrule
+Gemini Pro & 0.182 & 0.174 & \textemdash & \textemdash & 0.138 \\
+GPT-6 Astra & 0.198 & 0.186 & \textemdash & \textemdash & 0.177 \\
+Gemini Flash & 0.230 & 0.190 & \textemdash & \textemdash & 0.272 \\
+Gemini Flash-Lite & 0.285 & 0.268 & \textemdash & \textemdash & 0.235 \\
+GPT-4o & 0.387 & 0.367 & 0.378 & 0.182 & 0.403 \\
+GPT-4.1-mini & 0.471 & 0.464 & 0.420 & 0.081 & 0.307 \\
+GPT-4o-mini & 0.775 & 0.646 & 0.765 & 0.418 & 0.726 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} \textbf{Net} $=$ placebo-adjusted coefficient: the macro slope minus the slope on the matched credit-irrelevant axis. \textbf{Exp-n.} $=$ expected-notch slope recovered from rating-token log-probabilities, reported under both framings because the claim it supports is the change between them; it never reads a stated probability, so it corroborates the anchoring result independently of the verbalised PDs. The expected-notch estimator corroborates the stabilisation of the \emph{rating} under the through-the-cycle instruction; it does not independently establish the suppression of the stated default probabilities. \textbf{Probit} $=$ Amato--Furfine ordered-probit estimate, converted from the latent scale to notches per step. \textemdash\ $=$ not computable: neither Gemini nor GPT-6 Astra returns rating-token log-probabilities, so no capture could supply this column for them.
+\end{minipage}
+\end{table}
