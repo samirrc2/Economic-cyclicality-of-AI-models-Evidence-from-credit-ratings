@@ -1,0 +1,12 @@
+%% Printable wrapper around highlights.tex. EL wants the highlights uploaded as a
+%% separate editable file with "highlights" in the name; this renders out/highlights.pdf
+%% from the single gated source so the two can never drift apart.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\setlength{\parindent}{0pt}\pagestyle{empty}
+\begin{document}
+{\large\textbf{Highlights}}\\[2pt]
+Does AI rate through the cycle? Procyclicality in credit assessment\\[8pt]
+\input{highlights.tex}
+\end{document}
