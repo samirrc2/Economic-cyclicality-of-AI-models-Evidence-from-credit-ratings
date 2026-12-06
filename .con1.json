@@ -44,12 +44,12 @@
     "the manuscript that is actually being submitted. EL/tools/build.sh runs all of them and",
     "exits non-zero if any fails.",
     "",
-    "env.PY points at the SOURCE repo's .venv because .venv/ is gitignored, so a fresh clone has no interpreter of its own. The clone therefore exercises this repository's code and data but NOT its environment; requirements.txt sets minimums and environment/Dockerfile pins the image for an environment-exercising run.",
     "clone_extras is empty: a clone needs nothing copied in. EL/out and EL/submission are gitignored build outputs that EL/tools/build.sh regenerates.",
     "",
-    "Gates run through sh -c so the inner shell expands \"$PY\" from the environment. A bare `\"$PY\" script.py` does not work: the harness prefixes each gate with PY=... , and a variable assignment prefix applies to the command's environment while $PY on the same line is expanded first -- it expanded to empty and every gate exited 127, command-not-found silently scored as a gate verdict. .venv is gitignored, so a fresh clone or throwaway copy has no interpreter of its own.",
+    "No env key, deliberately. .venv/ is gitignored, so a fresh clone has no interpreter of its own, and the interpreter is part of the environment rather than of the code or the data. An absolute env.PY would bake this machine's path into the config; a RELATIVE one is worse, and was the bug -- \"./.venv/bin/python\" resolves inside the clone, where nothing exists, so reproduce.sh correctly refused with exit 3 and both clone iterations failed without testing anything. With no env key, con1 falls back to the SOURCE repo's .venv and says so, which is the honest reading: the clone exercises this repository's code and data but NOT its environment. requirements.txt sets the minimums and environment/Dockerfile pins the image for an environment-exercising run.",
     "",
-    "env.PY is relative so the config carries no machine-specific path. A harness that clones elsewhere should override it; EL/tools/build.sh falls back to this repo's venv and then to python3."
+    "Gates run through sh -c so the inner shell expands \"$PY\" from the environment. A bare `\"$PY\" script.py` does not work: the harness prefixes each gate with PY=... , and a variable assignment prefix applies to the command's environment while $PY on the same line is expanded first -- it expanded to empty and every gate exited 127, command-not-found silently scored as a gate verdict. .venv is gitignored, so a fresh clone or throwaway copy has no interpreter of its own.",
+    ""
   ],
   "gates": [
     "bash EL/tools/build.sh",
@@ -59,8 +59,5 @@
     "sh -c '\"$PY\" EL/tools/check_title.py'",
     "sh -c '\"$PY\" EL/tools/wordcount.py'"
   ],
-  "env": {
-    "PY": "./.venv/bin/python"
-  },
   "clone_extras": []
 }
