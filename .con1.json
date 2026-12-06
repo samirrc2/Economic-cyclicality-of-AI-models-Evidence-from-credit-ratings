@@ -41,7 +41,10 @@
     "(bind_manuscript_numbers, verify_tables, verify_locators, check_readme, check_release and",
     "the tracked-changes checks) are replaced by the EL equivalents listed below, which cover",
     "the manuscript that is actually being submitted. EL/tools/build.sh runs all of them and",
-    "exits non-zero if any fails."
+    "exits non-zero if any fails.",
+    "",
+    "env.PY points at the SOURCE repo's .venv because .venv/ is gitignored, so a fresh clone has no interpreter of its own. The clone therefore exercises this repository's code and data but NOT its environment; requirements.txt sets minimums and environment/Dockerfile pins the image for an environment-exercising run.",
+    "clone_extras is empty: a clone needs nothing copied in. EL/out and EL/submission are gitignored build outputs that EL/tools/build.sh regenerates."
   ],
   "gates": [
     "bash EL/tools/build.sh",
@@ -49,5 +52,9 @@
     "./.venv/bin/python EL/tools/check_tables.py",
     "./.venv/bin/python EL/tools/check_layout.py",
     "./.venv/bin/python EL/tools/wordcount.py"
-  ]
+  ],
+  "env": {
+    "PY": "/Users/samirchincholikar/Desktop/NIW/Paper 5/.venv/bin/python"
+  },
+  "clone_extras": []
 }
