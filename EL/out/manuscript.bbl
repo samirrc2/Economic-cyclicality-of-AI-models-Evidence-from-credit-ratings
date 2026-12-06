@@ -16,6 +16,7 @@
 \bibinfo{author}{Aldasoro, I.}, \bibinfo{author}{Gambacorta, L.}, \bibinfo{author}{Korinek, A.}, \bibinfo{author}{Shreeti, V.}, \bibinfo{author}{Stein, M.}, \bibinfo{year}{2024}.
 \newblock \bibinfo{title}{Intelligent financial system: how {AI} is transforming finance}.
 \newblock \bibinfo{type}{BIS Working Paper} \bibinfo{number}{1194}. Bank for International Settlements.
+\newblock \URLprefix \url{https://www.bis.org/publ/work1194.htm}.
 %Type = Article
 \bibitem[{Ali et~al.(2025)Ali, Zafar and Aysan}]{ali2025}
 \bibinfo{author}{Ali, H.}, \bibinfo{author}{Zafar, M.B.}, \bibinfo{author}{Aysan, A.F.}, \bibinfo{year}{2025}.

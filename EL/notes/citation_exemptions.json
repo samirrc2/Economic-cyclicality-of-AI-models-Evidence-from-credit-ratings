@@ -1,0 +1,9 @@
+{
+  "bcbs_cre31": "URL is present, in the note field: the Basel Framework chapter at bis.org. The gate reads only the doi and url fields, so it cannot see it; the reference list prints it and hyperref makes it clickable. Verified in the built PDF, not assumed. The Basel Framework is a living standard with no DOI; the note pins the version effective 1 January 2023, which is what makes the citation checkable.",
+  "bcbs_cre32": "Same as bcbs_cre31: URL in the note field, version pinned, no DOI minted for the Basel Framework.",
+  "moodys2026a": "URL in the note field. A vendor product page; no DOI exists for one.",
+  "moodys2026b": "URL in the note field, with the publication date. A vendor press item; no DOI exists for one.",
+  "spglobal2026": "URL in the note field, with the publication date. A corporate press release; no DOI exists for one.",
+  "fieberg2025": "CESifo Working Paper 11666, cited by series and number, which locates it unambiguously. No DOI is minted for the CESifo series. A URL was NOT added: cesifo.org is behind bot protection and returned a challenge page rather than the article, so the link could not be verified from here, and an unverified URL in a bibliography is worse than none.",
+  "kashyap2004": "Economic Perspectives (Federal Reserve Bank of Chicago) 28(1), 18-31. Complete journal citation. The Chicago Fed does not mint DOIs for Economic Perspectives, and a Crossref search for the title returns no match for this article, so there is no identifier to add."
+}

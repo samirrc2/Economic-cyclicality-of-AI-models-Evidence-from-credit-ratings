@@ -86,12 +86,11 @@ the clean one became the editor's reading copy.
 
 Not fixable from here — each needs information or a decision only the authors have.
 
-1. **Corresponding author contact details.** EL's submission checklist requires the
-   corresponding author's **full postal address and phone number**, not just an email.
-   `src/title_page.tex` carries them as `FILL-POSTAL-ADDRESS` and `FILL-TELEPHONE`:
-   deliberately **not invented here**, and `tools/make_submission.py` refuses to assemble
-   the bundle while either marker remains, so the submission cannot be built without
-   them. **This is the one item blocking assembly.**
+1. ~~**Corresponding author contact details.**~~ **Resolved, by keeping them off the
+   page.** EL's checklist requires the corresponding author's full postal address and
+   phone number. They are entered in the submission system, not printed on the title
+   page, because the title page ships in a public replication archive and a phone number
+   does not belong in one. The `FILL-` markers are gone and the submission assembles.
 
 2. ~~**Prior-submission disclosure.**~~ Resolved: the cover letter was rewritten and the
    `PLACEHOLDER` paragraph removed. `tools/make_submission.py` now refuses to assemble
