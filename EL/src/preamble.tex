@@ -1,9 +1,7 @@
-%% Preamble shared by manuscript.tex and supplementary.tex.
-%%
-%% Both documents declare the same class and options, so the two must not drift: the
-%% appendix tables moved into the supplement and are still measured against a 468pt text
-%% block by tools/check_layout.py. Keeping one preamble is what makes that measurement
-%% apply to both documents rather than only to the one it was written for.
+%% Preamble for manuscript.tex, kept in its own file so that tools/check_layout.py can
+%% expand it and measure the tables against the settings the document actually uses --
+%% \tabcolsep in particular. The probe reading only manuscript.tex fell back to the class
+%% default and reported two tables overflowing that TeX's own log said were fine.
 \usepackage[T1]{fontenc} % scalable Type-1 fonts (fixes Type-3/ligature extraction)
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -28,6 +26,21 @@
 \setlength{\abovecaptionskip}{10pt}
 \setlength{\belowcaptionskip}{7pt}
 
+
+% elsarticle folds the word "Appendix" into \thesection, so \ref{app:robust} expands to
+% "Appendix A" and every "Appendix~\ref{...}" rendered "Appendix Appendix A". It also
+% leaves appendix floats running on from the main text, where EL requires them numbered
+% separately (Table A.1). Restore cas-sc's semantics and restart the float counters.
+% \thetable builds on \@Alph\c@section directly, so this does not disturb A.1/A.2.
+\makeatletter
+\let\EL@appendix\appendix
+\renewcommand\appendix{%
+  \EL@appendix
+  \setcounter{table}{0}%
+  \setcounter{figure}{0}%
+  \gdef\thesection{\@Alph\c@section}%
+  \gdef\@seccntformat##1{\appendixname~\csname the##1\endcsname\@seccntDot\hskip 0.5em}%
+}\makeatother
 
 \usepackage{listings}
 \lstset{breaklines=true,breakatwhitespace=false,basicstyle=\ttfamily\scriptsize,

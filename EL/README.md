@@ -86,34 +86,34 @@ with no shrinking, no `\resizebox` and no `geometry` override. `\tabcolsep` then
   171pt and 261pt into the margin.
 - **Caption spacing.** `3p` sets `\belowcaptionskip` to 0pt, which put the tabular's
   `\toprule` hard against the caption's last line, where it read as an underline.
-- **Appendix numbering, since removed.** `elsarticle` folds "Appendix" into
-  `\thesection`, so every `Appendix~\ref{...}` rendered "Appendix Appendix A", and it
-  left appendix floats running on from the main text where EL wants them numbered
-  separately. A preamble override fixed both. It is gone now, along with the appendices
-  themselves -- see **Why there is a supplement** below.
+- **Appendix numbering.** `elsarticle` folds "Appendix" into `\thesection`, so every
+  `Appendix~\ref{...}` rendered "Appendix Appendix A"; and it leaves appendix floats running
+  on from the main text, where EL wants them numbered separately. Both restored in the
+  preamble.
 
-## Why there is a supplement
+## Appendices stay in the article
 
-EL limits a contribution to 2,000 words "excluding references" and names no other
-exclusion, so on the plain reading an appendix counts against the cap. With Appendices A
-and B in the manuscript the strict total was about 2,655 words, and the PDF was 12 pages.
-Both appendices are now `src/supplementary.tex`, which EL invites and does not cap. The
-content is unchanged by the move; the manuscript is 1,789 words of main text over 7 pages.
+EL's Guide says a contribution is "usually limited to 2,000 words excluding references" --
+one sentence, naming references as the only exclusion and saying nothing about appendices.
+Silence is not a prohibition, and three things settle it the other way:
 
-The move is the kind that quietly breaks verification, so three things follow from it:
+- The same Guide documents how to format appendices **"within your article"** (A, B, ...)
+  and how to number equations inside them. A journal counting appendices against the cap
+  would not.
+- Of six published EL letters checked, **two carry an in-article appendix**, at 8 and 10
+  pages. Those could not exist under the strict reading.
+- Five of those six exceed 2,000 words of body text, so even the main-text cap is applied
+  as "usually".
 
-- `bind_numbers.py` reads the manuscript and the supplement **as one body**. 28 of its
-  anchors stopped matching the moment the appendix moved -- the numbers were still
-  printed, just in the other file. Binding follows the text across the boundary, or a
-  move drops numbers out of coverage without anything saying so.
-- `check_layout.py` scans **both** logs, and its width probe expands `\input{preamble}`.
-  Reading only `manuscript.log` would have reported zero overfull boxes while four tables
-  it no longer looked at ran free; and once `\tabcolsep` moved into the shared preamble,
-  a probe still reading only `manuscript.tex` fell back to the class default and reported
-  two tables overflowing by 4pt that TeX's own log said were fine.
-- Table notes carry **no cross-document numbers**. Five of them referenced an object on
-  the other side of the split and rendered as `??`; they are reworded in the generators,
-  because a literal "Table 1" written into the supplement is a reference nothing checks.
+So the cap is a main-text cap: `wordcount.py` gates the main-text figure (1,784) and
+reports the strict figure (2,655) beside it rather than gating on it. Appendices A and B
+stay in the manuscript, with their floats numbered separately as Table A.1-A.4 per the
+Guide.
+
+This was briefly got wrong: the appendices were moved into a separate supplement on the
+reading that silence meant they counted. The move was reverted. `notes/CUTS.md` had
+already recorded that EL's published letters carry appendices beyond 2,000 words, which is
+the evidence that should have settled it without the detour.
 
 ## Gates
 
@@ -121,7 +121,7 @@ The move is the kind that quietly breaks verification, so three things follow fr
 
 | Gate | What it proves |
 |---|---|
-| `wordcount.py` | EL's caps: 2,000 words, 100-word abstract, 1–7 keywords, ≤6 JEL codes, 3–5 highlights of ≤85 chars. Reports the supplement's length too, so main-text margin bought by moving prose out is visible rather than silent |
+| `wordcount.py` | EL's caps: 2,000 words, 100-word abstract, 1–7 keywords, ≤6 JEL codes, 3–5 highlights of ≤85 chars |
 | `check_title.py` | Every file restating the title agrees with `manuscript.tex`. Added after a retitle left the superseded title in the submitted `highlights.docx` and on the highlights PDF |
 | `bind_numbers.py` | All 85 numeric literals anchored to the phrase they follow and bound to an artifact value; 0 unclaimed |
 | `check_tables.py` | All 169 table cells re-derived from the frozen artifacts independently of the generator; 0 blank cells |
@@ -171,18 +171,16 @@ Two further notes, not blockers:
 ```
 README.md              this file
 src/                   sources only
-  manuscript.tex       the EL letter (7 pages; the class choice is documented up top)
-  supplementary.tex    additional analyses and prompts -- a separate document, not an
-                       appendix; see "Why there is a supplement"
-  preamble.tex         shared by both documents, so their geometry cannot drift
+  manuscript.tex       the EL letter, Appendices A and B included
+  preamble.tex         \input by manuscript.tex; kept separate so check_layout.py can
+                       expand it and measure tables against the real \tabcolsep
   highlights.tex       gated highlights source (3-5 bullets, <=85 chars)
   highlights_doc.tex   printable wrapper -> out/highlights.pdf
   title_page.tex       separate title page
   cover_letter.tex     cover letter
   refs.bib             bibliography
   tables/  figures/    generated by analysis/make_el_{tables,figures}.py -- do not hand-edit
-  appendix_prompts.tex the executed prompts, extracted verbatim from capture/agent.py,
-                       \input by supplementary.tex
+  appendix_prompts.tex the executed prompts, extracted verbatim from capture/agent.py
 out/                   every generated deliverable, nothing else
 submission/            exactly the files to upload; UPLOAD_THESE.md lists them
 analysis/              the estimands this paper adds, writing to EL/results/ only

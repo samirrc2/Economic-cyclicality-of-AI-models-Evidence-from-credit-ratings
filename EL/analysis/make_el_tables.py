@@ -147,7 +147,7 @@ def main() -> int:
         r"\textbf{PIT benchmark} $=$ the same sensitivity for a structurally calibrated "
         r"point-in-time rater, derived from the economy-wide default rate stated in each "
         r"macroeconomic block via the Basel single-factor model and anchored at each "
-        r"firm's own neutral-state rating (supplementary material).",
+        r"firm's own neutral-state rating (Appendix~\ref{app:robust}).",
         r"\textbf{PIT deviation} $=$ observed $-$ benchmark, differenced within firm; "
         r"negative means the model changes the rating \emph{less} than the stated "
         r"deterioration in systematic risk implies.",
@@ -159,7 +159,7 @@ def main() -> int:
         r"instruction.",
         (r"\textemdash\ $=$ not estimable for that model." if n_gap else ""),
         r"Additional measures of cyclical behaviour appear in "
-        r"the supplementary material.",
+        r"Table~\ref{tab:secondary}.",
     ])
     L += [r"\end{table}"]
     write(OUT / "table1_per_model.tex", L)
@@ -254,7 +254,7 @@ def main() -> int:
         M += [r"\bottomrule", r"\end{tabular}"]
         M += notes([
             r"\textit{Notes.} Each column is a slope in notches per severity step and is "
-            r"directly comparable to the observed $\beta$ reported in the manuscript.",
+            r"directly comparable to $\beta$ observed in Table~\ref{tab:permodel}.",
             r"$\Sigma/\beta$ sums the five single-indicator slopes and divides by the "
             r"joint slope; below one means the indicators reinforce one another.",
             r"Only the four models carrying this arm are shown.",
@@ -292,25 +292,25 @@ def main() -> int:
         r"\textbf{D:U} $=$ the ratio of the downside half-slope "
         r"(neutral$\to$severe recession) to the upside half-slope (boom$\to$neutral); "
         r"every interval excludes one, but they overlap across models and so order no two "
-        r"of them. The manuscript plots both half-slopes with their intervals.",
+        r"of them. Fig.~\ref{fig:asym} plots both half-slopes with their intervals.",
         r"\textbf{Noise SD} $=$ mean within-cell notch standard deviation across "
         r"replicate seeds; Gemini Flash-Lite's $0.000$ is exact, not rounded.",
         r"\textbf{$\beta$ real} $=$ the same coefficient on the real-fundamentals "
         r"battery. \textbf{$\delta_{\mathrm{epoch}}$} $=$ the change in that coefficient "
         r"when the same experimental condition was repeated 2.5 months later, a measure "
         r"of drift across evaluated model versions. It is distinct from "
-        r"$\Delta\beta$ defined in the manuscript, which is the deviation from the "
+        r"$\Delta\beta$ in Section~\ref{sec:benchmark}, which is the deviation from the "
         r"benchmark rather than a change over time.",
         r"\textemdash\ $=$ the model was not carried in that arm."])
     S += [r"\end{table}"]
     write(OUT / "table5_secondary.tex", S)
 
-    # Table S1 (the firm-generation specification) is not EL-specific: it is emitted
+    # Table A.1 (the firm-generation specification) is not EL-specific: it is emitted
     # from capture/build_firms._TIER_PROFILE by the repository's own generator, so EL
     # generates it here rather than keeping a stale copy. Same for the verbatim prompt
     # appendix. Both write into EL only.
     for script, out, label in (
-        ("make_firm_table.py", OUT / "table0_firm_profiles.tex", "table S1"),
+        ("make_firm_table.py", OUT / "table0_firm_profiles.tex", "table A.1"),
         ("make_prompts.py", EL / "src" / "appendix_prompts.tex", "prompt appendix"),
     ):
         src = ROOT / "analysis" / script

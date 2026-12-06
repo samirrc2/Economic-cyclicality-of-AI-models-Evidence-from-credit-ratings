@@ -11,9 +11,6 @@ WHAT EL ASKS FOR, AND WHY EACH FILE IS HERE
    appendix_prompts.tex)                      every \\input and \\includegraphics target
                                               ships with it.
   manuscript.pdf                             the reading copy the review process is built from
-  supplementary.pdf                          additional analyses and prompts. Not an appendix:
-                                              EL's 2,000-word cap excludes references and
-                                              nothing else, so an appendix would count
   title_page.pdf                             EL requires the title page as a separate file
   highlights.docx                            "separate editable file with the word
                                               'highlights' in the file name" -- a PDF is not
@@ -56,8 +53,6 @@ FILES = [
     (OUT / "title_page.pdf", "title_page.pdf", "EL requires a separate title page"),
     (OUT / "highlights.docx", "highlights.docx", "EL requires an EDITABLE highlights file"),
     (OUT / "cover_letter.pdf", "cover_letter.pdf", "cover letter"),
-    (OUT / "supplementary.pdf", "supplementary.pdf",
-     "supplementary material: the additional analyses and the experimental prompts"),
     (SRC / "figures" / "Figure_1.pdf", "Figure_1.pdf", "artwork, separate file"),
     (SRC / "figures" / "Figure_2.pdf", "Figure_2.pdf", "artwork, separate file"),
     # editable source: a PDF is not an acceptable source file
@@ -66,13 +61,10 @@ FILES = [
     (OUT / "manuscript.bbl", "source/manuscript.bbl", "resolved bibliography"),
     (SRC / "highlights.tex", "source/highlights.tex", "highlights source"),
     (SRC / "title_page.tex", "source/title_page.tex", "title page source"),
-    (SRC / "supplementary.tex", "source/supplementary.tex", "supplementary source"),
-    (OUT / "supplementary.bbl", "source/supplementary.bbl",
-     "resolved bibliography for the supplement"),
     (SRC / "preamble.tex", "source/preamble.tex",
-     "preamble shared by both documents, \\input by each"),
+     "preamble, \\input by manuscript.tex"),
     (SRC / "appendix_prompts.tex", "source/appendix_prompts.tex",
-     "experimental prompts, \\input by the supplement"),
+     "prompt appendix, \\input by the manuscript"),
 ]
 TABLES = ["table0_firm_profiles", "table1_per_model", "table2_instruction_gradient",
           "table3_robustness", "table4_macro_factors", "table5_secondary"]

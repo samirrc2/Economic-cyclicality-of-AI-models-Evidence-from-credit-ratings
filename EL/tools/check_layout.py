@@ -32,10 +32,7 @@ from pathlib import Path
 
 EL = Path(__file__).resolve().parent.parent
 SRC = EL / "src"
-# Both documents are scanned. The appendix tables moved into the supplement, so a log
-# scan that read only manuscript.log would report "overfull boxes: 0" while four tables
-# it no longer looks at could be running into the margin.
-LOGS = [EL / "out" / "manuscript.log", EL / "out" / "supplementary.log"]
+LOG = EL / "out" / "manuscript.log"
 MANUSCRIPT = SRC / "manuscript.tex"
 TABLES = ("table0_firm_profiles", "table1_per_model",
           "table2_instruction_gradient", "table3_robustness",
@@ -50,10 +47,9 @@ def source() -> str:
     """The manuscript with \\input{preamble} expanded.
 
     The probe reconstructs the document's own settings in a throwaway file, so it has to
-    see the settings wherever they are declared. \\tabcolsep moved into the shared
-    preamble when the supplement started using it, and the probe -- still reading only
-    manuscript.tex -- silently fell back to the class default of 6pt and reported two
-    tables overflowing by 4pt that TeX's own log said were fine.
+    see them wherever they are declared. \\tabcolsep lives in the shared preamble; a probe
+    reading only manuscript.tex falls back to the class default of 6pt and reports tables
+    overflowing by 4pt that TeX's own log says are fine.
     """
     text = MANUSCRIPT.read_text()
     inc = SRC / "preamble.tex"
@@ -73,27 +69,23 @@ def class_options() -> str:
 
 
 def scan_log() -> int:
-    worst = 0
-    for log in LOGS:
-        if not log.exists():
-            print(f"  [layout] {log.name} absent -- build first"); return 2
-        text = log.read_text(errors="replace")
-        boxes = [(float(s), a, b) for s, a, b in
-                 re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in paragraph at lines (\d+)--(\d+)',
-                            text)]
-        boxes += [(float(s), a, b) for s, a, b in
-                  re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in alignment at lines (\d+)--(\d+)',
-                             text)]
-        name = log.stem
-        if not boxes:
-            print(f"  overfull boxes        : 0  ({name})")
-            continue
-        boxes.sort(reverse=True)
-        print(f"  overfull boxes        : {len(boxes)}  OVERFLOW  ({name})")
-        for pt, a, b in boxes:
-            print(f"    {pt:7.1f}pt too wide at lines {a}--{b}")
-        worst = 1
-    return worst
+    if not LOG.exists():
+        print(f"  [layout] {LOG.name} absent -- build first"); return 2
+    text = LOG.read_text(errors="replace")
+    boxes = [(float(s), a, b) for s, a, b in
+             re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in paragraph at lines (\d+)--(\d+)',
+                        text)]
+    boxes += [(float(s), a, b) for s, a, b in
+              re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in alignment at lines (\d+)--(\d+)',
+                         text)]
+    if not boxes:
+        print("  overfull boxes        : 0")
+        return 0
+    boxes.sort(reverse=True)
+    print(f"  overfull boxes        : {len(boxes)}  OVERFLOW")
+    for pt, a, b in boxes:
+        print(f"    {pt:7.1f}pt too wide at lines {a}--{b}")
+    return 1
 
 
 def probe_tables() -> int:
