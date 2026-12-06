@@ -141,11 +141,32 @@ if [ "$A" = "$B" ]; then
     if [ ! -s "$RTMP/$f" ]; then
       echo "  [FAIL] results/$f did not regenerate"; REV_OK=0; continue
     fi
-    if [ "$(sha "results/$f")" = "$(sha "$RTMP/$f")" ]; then echo "  [OK ] results/$f"
+    # Compare CANONICALISED, not raw. claims.json is quantised to 12 decimals before it
+    # is written (analysis/canonicalize.py), which is why it survives a different BLAS or
+    # numpy; the revision artifacts were written unquantised and byte-compared, so on a
+    # newer toolchain they failed on last-bit float noise -- a referee would have seen
+    # "REVISION ARTIFACTS DID NOT REPRODUCE" over a 5e-5 relative difference. Quantising
+    # both sides compares the numbers the paper actually reports; a real change in any
+    # value still fails.
+    if "$PY" - "results/$f" "$RTMP/$f" <<'EOF'
+import json, sys
+sys.path.insert(0, "analysis")
+from canonicalize import quantize
+a, b = (json.load(open(x)) for x in sys.argv[1:3])
+sys.exit(0 if quantize(a) == quantize(b) else 1)
+EOF
+    then echo "  [OK ] results/$f"
     else echo "  [FAIL] results/$f differs from the committed copy"; REV_OK=0; fi
   done
   if [ -s "$RTMP/claims_revision.json" ] && \
-     [ "$(sha claims_revision.json)" = "$(sha "$RTMP/claims_revision.json")" ]; then
+     "$PY" - claims_revision.json "$RTMP/claims_revision.json" <<'EOF'
+import json, sys
+sys.path.insert(0, "analysis")
+from canonicalize import quantize
+a, b = (json.load(open(x)) for x in sys.argv[1:3])
+sys.exit(0 if quantize(a) == quantize(b) else 1)
+EOF
+  then
     echo "  [OK ] claims_revision.json"
   else
     echo "  [FAIL] claims_revision.json differs from the committed copy"; REV_OK=0

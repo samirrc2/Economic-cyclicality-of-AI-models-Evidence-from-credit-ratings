@@ -68,6 +68,24 @@ TABLES = ["table0_firm_profiles", "table1_per_model", "table2_instruction_gradie
 
 
 def main() -> int:
+    # EL requires the corresponding author's full postal address and phone. These are the
+    # authors' own details; the title page carries explicit FILL- placeholders until they
+    # are supplied, and a submission must not be assembled around them. The previous
+    # submission shipped a PLACEHOLDER paragraph into the cover-letter PDF; this is the gate
+    # that stops that recurring.
+    tp = (SRC / "title_page.tex").read_text() if (SRC / "title_page.tex").exists() else ""
+    stale = [m for m in ("FILL-POSTAL-ADDRESS", "FILL-TELEPHONE", "PLACEHOLDER") if m in tp]
+    for f in ("cover_letter.tex", "manuscript.tex"):
+        t = (SRC / f).read_text() if (SRC / f).exists() else ""
+        stale += [f"{m} in {f}" for m in ("FILL-", "PLACEHOLDER") if m in t]
+    if stale:
+        print("[submission] refusing to assemble -- unresolved placeholders:", file=sys.stderr)
+        for m in stale:
+            print(f"    {m}", file=sys.stderr)
+        print("    Supply the corresponding author's postal address and telephone in "
+              "EL/src/title_page.tex, then re-run.", file=sys.stderr)
+        return 1
+
     missing = [p for p, _, _ in FILES if not p.exists()]
     if missing:
         print("[submission] build first -- missing:", file=sys.stderr)
@@ -80,16 +98,28 @@ def main() -> int:
     (SUB / "source" / "tables").mkdir(parents=True)
     (SUB / "source" / "figures").mkdir(parents=True)
 
+    # LaTeX sources go to the publisher with their comments stripped. Our working copies
+    # carry notes on why the class was chosen, how the abstract was fitted to the cap and
+    # what an earlier round of review asked for -- none of which belongs in a file a
+    # reviewer reads. Only whole-line comments are removed, so a trailing % escape inside
+    # a line (\% in a percentage) is never touched.
+    def strip_tex_comments(text: str) -> str:
+        return "".join(l for l in text.splitlines(keepends=True)
+                       if not l.lstrip().startswith("%"))
+
     rows = []
     for src, dest, why in FILES:
         dst = SUB / dest
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
-        rows.append((dest, src.stat().st_size, why))
+        if dest.endswith(".tex"):
+            dst.write_text(strip_tex_comments(src.read_text()))
+        else:
+            shutil.copy2(src, dst)
+        rows.append((dest, dst.stat().st_size, why))
     for t in TABLES:
         f = SRC / "tables" / f"{t}.tex"
         if f.exists():
-            shutil.copy2(f, SUB / "source" / "tables" / f.name)
+            (SUB / "source" / "tables" / f.name).write_text(strip_tex_comments(f.read_text()))
     for fig in ("Figure_1.pdf", "Figure_2.pdf"):
         shutil.copy2(SRC / "figures" / fig, SUB / "source" / "figures" / fig)
 

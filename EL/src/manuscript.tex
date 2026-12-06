@@ -209,7 +209,8 @@ calibrations over both (Appendix~\ref{app:robust}).
 \subsection{Economic cyclicality across AI models}\label{sec:pro}
 Under the terse framing, all seven models downgrade firms as macroeconomic conditions
 deteriorate, despite unchanged firm fundamentals. Estimated rating sensitivity ranges from $0.182$ to $0.775$ notches per
-severity step, with every confidence interval excluding zero (Table~\ref{tab:permodel}).
+severity step, with every confidence interval excluding zero (Table~\ref{tab:permodel} and
+Fig.~\ref{fig:main}a).
 Relative to an idealised through-the-cycle benchmark, all seven models exhibit excess
 sensitivity. Relative to the structural point-in-time benchmark, however, all seven exhibit
 significantly lower sensitivity than the benchmark, every deviation interval excluding
@@ -223,21 +224,23 @@ $3.2$ times upgrade sensitivity, and the ratio of downside to upside sensitivity
 model (Fig.~\ref{fig:asym}). Across the specified macroeconomic scenarios, AI assessments
 are more sensitive to deteriorating than to improving conditions.
 
-Greater model capability is associated with lower rating sensitivity within each model
-family. However, reduced sensitivity brings assessments closer to the through-the-cycle
+Within each model family, rating sensitivity is lower for the models each provider positions
+as more capable, ordering them by the provider's own tier and price positioning rather than by
+any benchmark we run; that ordering is a coarse proxy and we do not treat it as measured. However, reduced sensitivity brings assessments closer to the through-the-cycle
 benchmark while generally moving them further from the point-in-time benchmark. Whether
 greater capability improves cyclical behaviour therefore depends on the intended economic
 function of the assessment. Model choice matters within that band: $18$ of $21$ pairs
 differ significantly under a paired bootstrap, and the two frontier models converge near
 $0.19$ from different starting points. The result survives the checks in
 Table~\ref{tab:robust}: the placebo moves ratings only $0.0425$ notches per step, leaving a
-net $0.387$ (95\% CI $[0.363,0.412]$), and the coefficient holds under served-model fixed
+net $0.387$ (95\% CI $[0.363,0.412]$), both pooled over the five pre-registered models, and the coefficient holds under served-model fixed
 effects, a log-probability estimator and the Amato--Furfine ordered probit.
 
 \subsection{Instruction framing and cyclical behaviour}\label{sec:ttc}
-Instruction framing substantially changes cyclical sensitivity. Across the five original
+Instruction framing substantially changes cyclical sensitivity. Across the five pre-registered
 models, the pooled rating slope declines from $0.516$ under point-in-time instructions to
-$0.160$ under through-the-cycle instructions (Table~\ref{tab:gradient}). However, rating
+$0.160$ under through-the-cycle instructions (Table~\ref{tab:gradient} and
+Fig.~\ref{fig:main}b). However, rating
 stability is not equivalent to economically appropriate risk assessment. A
 through-the-cycle rating can remain stable while the corresponding point-in-time default
 probability responds to prevailing conditions. We operationalise these conditions as a
@@ -273,7 +276,7 @@ The economic relevance of these responses can be illustrated through regulatory 
 The Basel internal-ratings-based (IRB) input for the default probability is a long-run average, so
 mapping a rating that tracks prevailing conditions into it is an illustrative exercise
 rather than a statement of what a bank would report. Mapping the default probabilities
-implied by the ratings into the IRB formula yields an increase in capital of $1.02$ to
+implied by the ratings into the IRB risk-weight formula \citep{bcbs_cre31} yields an increase in capital of $1.02$ to
 $3.50$ percentage points of exposure between boom and severe recession, despite unchanged
 firm fundamentals. Relative to the idealised through-the-cycle benchmark, this represents
 additional capital cyclicality. Applying the same mapping to the structural point-in-time
@@ -311,7 +314,7 @@ that response is consistent with their intended economic function.
  for all seven models, with 95\% firm-clustered bootstrap CIs. The dashed line marks the
  through-the-cycle benchmark ($\beta=0$); the point-in-time benchmark for each model is
  reported in Table~\ref{tab:permodel}. (b) Sensitivity to instruction framing: pooled
- $\beta$ across the four framings with 95\% CIs, pooled across the five original models as
+ $\beta$ across the four framings with 95\% CIs, pooled across the five pre-registered models as
  in Table~\ref{tab:gradient}.}
  \label{fig:main}
 \end{figure}
@@ -390,8 +393,8 @@ probabilities.
 and dates removed before data collection, positive macroeconomic sensitivity replicates in
 all four models tested: GPT-4o-mini $0.814$, GPT-4o $0.407$, GPT-6 Astra $0.151$ and Gemini
 Flash $0.094$, all intervals excluding zero. This replicates the sign and significance of
-the sensitivity, not every component of the main result. GPT-6 Astra identifies $7/40$
-de-identified real firms and GPT-4o $0/40$, which is why the primary design is synthetic.
+the sensitivity, not every component of the main result. On a 40-firm subsample of those filers, GPT-6 Astra identifies $7/40$
+de-identified firms and GPT-4o $0/40$, which is why the primary design is synthetic.
 Table~\ref{tab:secondary} reports additional measures of cyclical behaviour and the
 cross-epoch drift, the change in the coefficient when the same experimental condition
 was repeated 2.5 months later.

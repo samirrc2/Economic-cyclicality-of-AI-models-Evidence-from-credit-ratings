@@ -37,8 +37,8 @@ is one of cyclical calibration rather than firm differentiation.
 
 That framing, the mechanism evidence that carries it without relying on the models' stated
 default probabilities, and the two-mandate capital section all exist to answer an earlier
-round of review. `notes/prior_review/` keeps the decision letter and the referee reports;
-`notes/REVISION_PLAN.md` maps each objection to what was done.
+round of review; `notes/REVISION_PLAN.md` maps each objection to what was done. The
+correspondence itself is confidential and is kept outside this repository.
 
 ## What EL requires, and where each requirement is met
 
@@ -176,5 +176,4 @@ notes/
   EL_COMPLIANCE.md     line-by-line audit against the Guide for Authors
   CUTS.md              the word budget
   REVISION_PLAN.md     what the earlier review asked for and what was done
-  prior_review/        the decision letter and the referee reports
 ```

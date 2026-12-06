@@ -1,4 +1,4 @@
-\begin{thebibliography}{21}
+\begin{thebibliography}{22}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -35,8 +35,14 @@
 \newblock \bibinfo{journal}{Journal of Banking \& Finance} \bibinfo{volume}{28}, \bibinfo{pages}{2641--2677}.
 \newblock \DOIprefix\doi{10.1016/j.jbankfin.2004.06.005}.
 %Type = Misc
-\bibitem[{{Basel Committee on Banking Supervision}(2020)}]{bcbs_cre32}
-\bibinfo{author}{{Basel Committee on Banking Supervision}}, \bibinfo{year}{2020}.
+\bibitem[{{Basel Committee on Banking Supervision}(2020a)}]{bcbs_cre31}
+\bibinfo{author}{{Basel Committee on Banking Supervision}}, \bibinfo{year}{2020}a.
+\newblock \bibinfo{title}{{CRE31}: {IRB} approach --- risk weight functions}.
+\newblock \bibinfo{howpublished}{Basel Framework, Bank for International Settlements}.
+\newblock \bibinfo{note}{Version effective 1 January 2023. \url{https://www.bis.org/basel_framework/chapter/CRE/31.htm}}.
+%Type = Misc
+\bibitem[{{Basel Committee on Banking Supervision}(2020b)}]{bcbs_cre32}
+\bibinfo{author}{{Basel Committee on Banking Supervision}}, \bibinfo{year}{2020}b.
 \newblock \bibinfo{title}{{CRE32}: {IRB} approach --- risk components}.
 \newblock \bibinfo{howpublished}{Basel Framework, Bank for International Settlements}.
 \newblock \bibinfo{note}{Version effective 1 January 2023. \url{https://www.bis.org/basel_framework/chapter/CRE/32.htm}}.
@@ -75,8 +81,8 @@
 \newblock \bibinfo{journal}{Finance Research Letters} \bibinfo{volume}{85}, \bibinfo{pages}{108102}.
 \newblock \DOIprefix\doi{10.1016/j.frl.2025.108102}.
 %Type = Techreport
-\bibitem[{Horton(2023)}]{horton2023}
-\bibinfo{author}{Horton, J.J.}, \bibinfo{year}{2023}.
+\bibitem[{Horton et~al.(2023)Horton, Filippas and Manning}]{horton2023}
+\bibinfo{author}{Horton, J.J.}, \bibinfo{author}{Filippas, A.}, \bibinfo{author}{Manning, B.S.}, \bibinfo{year}{2023}.
 \newblock \bibinfo{title}{Large language models as simulated economic agents: What can we learn from homo silicus?}
 \newblock \bibinfo{type}{NBER Working Paper} \bibinfo{number}{31122}. National Bureau of Economic Research.
 \newblock \DOIprefix\doi{10.3386/w31122}.

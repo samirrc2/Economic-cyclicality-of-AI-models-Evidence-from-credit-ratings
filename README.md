@@ -139,8 +139,7 @@ any gate fails.
 
 There is **no anonymised manuscript and no tracked-changes copy**. EL runs a *single*
 anonymized review, so there is nothing to blind; and at the earlier submission a tracked
-copy uploaded beside the clean one became the editor's reading copy. The correspondence
-from that round is kept in `EL/notes/prior_review/`.
+copy uploaded beside the clean one became the editor's reading copy.
 
 ## Repository layout
 
@@ -169,7 +168,7 @@ EL/                          the Economics Letters submission, self-contained
   analysis/                  the benchmark, mechanism and capital estimands -> EL/results/
   results/                   warranted.json, mechanism.json, capital_v2.json
   tools/                     build.sh and the four gates
-  notes/                     compliance audit, word budget, earlier-round correspondence
+  notes/                     compliance audit, word budget, revision plan
 
 PREREGISTRATION.md           frozen day-1 contract (estimands, battery, gate, stopping rules)
 PREREGISTRATION.freeze.txt   SHA-256 freeze of the contract
