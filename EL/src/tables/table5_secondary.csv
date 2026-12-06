@@ -1,0 +1,8 @@
+Model,swing,asym_ratio,noise_floor_sd,real_beta,beta_drift
+Gemini Pro,0.72,2.3,0.080,\textemdash,\textemdash
+GPT-6 Astra,0.87,4.8,0.067,0.151,\textemdash
+Gemini Flash,0.96,4.0,0.020,0.094,$-$0.037
+Gemini Flash-Lite,1.15,3.6,0.000,\textemdash,\textemdash
+GPT-4o,1.55,3.3,0.025,0.407,+0.002
+GPT-4.1-mini,1.94,3.9,0.086,\textemdash,$-$0.021
+GPT-4o-mini,3.18,2.6,0.072,0.814,$-$0.028

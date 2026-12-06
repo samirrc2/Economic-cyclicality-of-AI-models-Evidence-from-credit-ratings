@@ -4,7 +4,7 @@ The response letter states that the full tier-by-ratio generation table is repor
 appendix. It was not -- this generates it, from capture/build_firms._TIER_PROFILE, so the
 table is the actual sampling specification rather than a transcription of it.
 
-  python3 analysis/make_firm_table.py --out paper/src/tables/table0_firm_profiles.tex
+  python3 analysis/make_firm_table.py --out EL/src/tables/table0_firm_profiles.tex
 """
 from __future__ import annotations
 import argparse, json, sys
@@ -49,7 +49,7 @@ def _overlap_clause() -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="paper/src/tables/table0_firm_profiles.tex")
+    ap.add_argument("--out", default="EL/src/tables/table0_firm_profiles.tex")
     a = ap.parse_args()
     P = BF._TIER_PROFILE
     OVERLAP_CLAUSE = _overlap_clause()

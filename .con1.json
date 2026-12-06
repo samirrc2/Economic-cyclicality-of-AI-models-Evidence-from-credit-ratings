@@ -1,13 +1,16 @@
 {
-  "paper": "Paper 5 \u2014 Does AI rate through the cycle?",
+  "paper": "Economic cyclicality of AI models: Evidence from credit ratings",
   "run": "bash reproduce.sh",
   "claims": "claims*.json",
   "artifacts": [
     "README.md",
     "claims.json",
     "claims_revision.json",
-    "paper/src/tables/*.csv",
-    "paper/src/tables/*.tex",
+    "EL/results/warranted.json",
+    "EL/results/mechanism.json",
+    "EL/results/capital_v2.json",
+    "EL/src/tables/*.csv",
+    "EL/src/tables/*.tex",
     "results/joint_spec.json",
     "results/ofat.json",
     "results/pd_retention_ci.json",
@@ -31,16 +34,20 @@
     "No capsule key: this paper is archived on Zenodo as a source release, not as a Code Ocean",
     "/code + /data mount, so there is nothing for a capsule track to emulate. con1 skips track B",
     "and says so; the clone track still answers the question that matters, which is whether a",
-    "reader who clones the repository reproduces every number."
+    "reader who clones the repository reproduces every number.",
+    "",
+    "The manuscript now lives in EL/ and is submitted to Economics Letters. The former paper/",
+    "tree held the superseded Finance Research Letters submission and was removed; its gates",
+    "(bind_manuscript_numbers, verify_tables, verify_locators, check_readme, check_release and",
+    "the tracked-changes checks) are replaced by the EL equivalents listed below, which cover",
+    "the manuscript that is actually being submitted. EL/tools/build.sh runs all of them and",
+    "exits non-zero if any fails."
   ],
   "gates": [
-    "sh paper/tools/with_py.sh paper/tools/bind_manuscript_numbers.py",
-    "sh paper/tools/with_py.sh paper/tools/bind_letter_numbers.py",
-    "sh paper/tools/with_py.sh paper/tools/verify_tables.py",
-    "sh paper/tools/with_py.sh paper/tools/verify_locators.py",
-    "sh paper/tools/with_py.sh paper/tools/verify_response_numbers.py",
-    "sh paper/tools/with_py.sh paper/tools/check_readme.py",
-    "sh paper/tools/with_py.sh paper/tools/check_tracked.py",
-    "sh paper/tools/with_py.sh paper/tools/check_release.py"
+    "bash EL/tools/build.sh",
+    "./.venv/bin/python EL/tools/bind_numbers.py",
+    "./.venv/bin/python EL/tools/check_tables.py",
+    "./.venv/bin/python EL/tools/check_layout.py",
+    "./.venv/bin/python EL/tools/wordcount.py"
   ]
 }

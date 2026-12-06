@@ -1,0 +1,64 @@
+%% Economics Letters submission cover letter.
+%%
+%% NOTE: the prior-submission paragraph below is a placeholder decision, not a drafted
+%% fact. Whether to disclose the FRL history -- and in what words -- is the authors'
+%% call. See EL/README.md, "Open decisions".
+\documentclass[11pt]{article}
+\usepackage[left=1.25in,right=1.25in,top=1.2in,bottom=1.2in]{geometry}
+\usepackage{lmodern}\usepackage[T1]{fontenc}\usepackage{microtype}
+\usepackage[hyphens]{url}
+\setlength{\parskip}{7pt}\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\begin{document}
+
+\hfill \today
+
+\medskip
+Dear Editor,
+
+We submit ``Does AI rate through the cycle? Procyclicality in credit assessment'' for
+consideration in \emph{Economics Letters}.
+
+Credit ratings set debt prices and, through the internal-ratings-based rules, regulatory capital,
+so whether a rater moves with the cycle is a prudential question. Rating agencies claim to rate
+through the cycle; large language models are now being put into the same workflows, and whether
+\emph{they} do has been asserted rather than measured. The obstacle is identification: in
+observational data fundamentals and macroeconomic conditions move together, so the classical test
+must proxy for unobserved fundamentals.
+
+We remove that confound by construction. Synthetic firm fundamentals are serialised once and reused
+byte-identically across an ordered five-point macroeconomic-severity axis and a matched
+credit-irrelevant placebo axis, so any systematic rating movement is procyclicality by
+construction. All seven models tested, spanning two families from the cheapest tier to the
+capability frontier, downgrade identical firms as the described macroeconomy worsens, by $0.182$ to
+$0.775$ notches per severity step, and $18$ of $21$ model pairs differ significantly. Capability
+lowers the level but not the character: neither frontier model differs significantly from a
+Flash-tier model, and downside sensitivity exceeds upside in every model. An explicit
+``through-the-cycle'' instruction does not fix it --- it anchors the rating while suppressing the
+point-in-time default probability that should keep moving, and it fails hardest at the frontier.
+On a Basel IRB mapping, an identical firm's required capital swings $1.81$ percentage points of
+exposure from boom to severe recession.
+
+The result is a clean, self-contained finding of the kind the letter format exists for, and the
+prudential implication is immediate: a more capable model is not an escape from this behaviour, and
+prompt wording is not a control for it. A complete replication archive accompanies the paper ---
+one offline command regenerates every reported number and binds it to the artifact that produced it
+(\url{https://doi.org/10.5281/zenodo.21864041}).
+
+% PLACEHOLDER -- authors to confirm or delete before submission.
+This work was previously under review at another Elsevier finance journal and is not under
+consideration elsewhere.
+
+Thank you for considering the manuscript.
+
+Sincerely,
+
+Samir Chincholikar \\
+Robin Chawla
+
+\medskip
+Corresponding author: \\
+Robin Chawla \\
+\texttt{robin.chawla.cse14@iitbhu.ac.in}
+
+\end{document}

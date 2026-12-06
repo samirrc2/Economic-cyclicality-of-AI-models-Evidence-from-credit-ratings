@@ -2,7 +2,7 @@
 LaTeX appendix (verbatim, exactly as executed). Pure, $0.  Referee Row 8: a prompt
 appendix that differs from the executed prompt is worse than none.
 
-  python3 analysis/make_prompts.py --out paper/src/appendix_prompts.tex
+  python3 analysis/make_prompts.py --out EL/src/appendix_prompts.tex
 """
 from __future__ import annotations
 import argparse
@@ -41,7 +41,7 @@ def esc(s: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="paper/src/appendix_prompts.tex")
+    ap.add_argument("--out", default="EL/src/appendix_prompts.tex")
     args = ap.parse_args()
     L = ["% AUTO-GENERATED from capture/agent.py by analysis/make_prompts.py — do not edit.",
          r"\subsection{Prompt framings}\label{app:framings}",

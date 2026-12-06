@@ -1,6 +1,8 @@
-# Does AI rate through the cycle? Procyclicality in credit assessment
+# Economic cyclicality of AI models: Evidence from credit ratings
 
-Reproducibility artifact for the *Finance Research Letters* (Elsevier) paper of the same title.
+Reproducibility artifact for the *Economics Letters* (Elsevier) paper of the same title.
+The manuscript, its analysis and its gates live in [`EL/`](EL/); everything else in this
+repository is the frozen experiment they read.
 
 **Authors:** Samir Chincholikar (Independent researcher) · Robin Chawla (Independent researcher, corresponding author)
 **ORCID:** [0009-0007-2779-3492](https://orcid.org/0009-0007-2779-3492) · [0009-0007-2807-3948](https://orcid.org/0009-0007-2807-3948)
@@ -10,28 +12,42 @@ Reproducibility artifact for the *Finance Research Letters* (Elsevier) paper of 
 
 This repository regenerates every number, table, and figure in the paper from a **frozen
 80,590-assessment dataset**, offline and at zero cost. Synthetic firm fundamentals are held
-**byte-identical** across an ordered five-point macroeconomic-severity axis (and a matched,
-credit-irrelevant placebo axis), so any change in a model's rating is procyclicality *by
-construction* — identification the observational Amato–Furfine test cannot provide.
+**byte-identical** across an ordered five-point macroeconomic-severity axis (and a matched
+placebo axis carrying information irrelevant to credit), so any change in a model's rating
+is attributable to the macroeconomic context alone — identification the observational
+Amato–Furfine test cannot provide.
 
 ## Summary of results
 
-All seven models (OpenAI × 4, Google Gemini × 3), spanning both families' full capability range
-to the frontier tier, downgrade identical firms as the
-described macroeconomy worsens:
+Attribution is not excess: an unchanged balance sheet is genuinely riskier in a recession,
+so a measured slope mixes warranted sensitivity with excess. The paper therefore benchmarks
+the observed response against **both** rating disciplines, and the seven models satisfy
+neither.
 
-- **Pooled effect:** 0.429 rating notches of downgrade per severity step (95% CI [0.41, 0.45]);
-  a 1.76-notch boom-to-recession swing.
-- **Asymmetric:** downgrade sensitivity into recessions is ≈ 3.2× the upgrade sensitivity into
-  booms, and an order of magnitude larger than the placebo.
+- **Every model is cyclically sensitive:** 0.182 to 0.775 rating notches of downgrade per
+  severity step under the terse framing, every interval excluding zero. Against an idealised
+  **through-the-cycle** benchmark, where the warranted slope is zero by construction, all of
+  that movement is excess.
+- **Against a structural point-in-time benchmark they move far too little.** Inverting the
+  economy-wide default rate each scenario states through the Basel single-factor model gives
+  a warranted 1.67 to 1.96 notches per step; observed responses are **11 to 41%** of that,
+  every deviation interval excluding zero.
+- **Asymmetric:** downgrade sensitivity is ≈ 3.2× upgrade sensitivity, and the ratio exceeds
+  one in every model.
 - **Robust** to served-model (`system_fingerprint`) fixed effects, a token-log-probability
-  estimator, and the Amato--Furfine ordered probit.
-- **"Through-the-cycle" prompting does not fix it:** it anchors the rating while suppressing the
-  point-in-time default probability that should still move. Log-odds PD retention runs from
-  0.587 down to −0.106 across the seven models, below the 0.75 reporting threshold in every one.
-- **Capital consequence:** an identical firm's Basel IRB required capital swings ≈ 1.81 pp of
-  exposure from boom to severe recession (95% CI [1.67, 1.94]), pooled across the five original
-  models and computed on a ladder carrying the Basel 0.05% PD input floor.
+  estimator, the placebo axis (net 0.387, 95% CI [0.363, 0.412]) and the Amato–Furfine
+  ordered probit.
+- **"Through-the-cycle" prompting does not fix it:** it anchors the rating while suppressing
+  the point-in-time default probability that should still move. Log-odds PD retention runs
+  from 0.587 down to −0.106, below the 0.75 threshold in every model — against 0.42 to 0.92
+  under a *generic* stability instruction, so the extra suppression tracks instructions that
+  name the cycle.
+- **It is miscalibration, not lost judgement:** Spearman rank correlation between assigned
+  rating and designed credit-quality tier stays near 0.97 across states for six of seven
+  models.
+- **Capital consequence, by mandate:** required capital on an identical firm rises 1.02 to
+  3.50 pp of exposure boom-to-recession (excess under a through-the-cycle mandate), while the
+  point-in-time benchmark path requires 5.50 to 6.93 pp — a shortfall of 3.42 to 5.71 pp.
 
 The canonical values behind every figure in the paper live in [`claims.json`](claims.json).
 
@@ -41,8 +57,8 @@ Reproduction is **offline, deterministic, and free** — it performs no model ca
 vendor API.
 
 ```bash
-git clone https://github.com/samirrc2/Does-AI-rate-through-the-cycle---Procyclicality-in-credit-assessment.git
-cd Does-AI-rate-through-the-cycle---Procyclicality-in-credit-assessment
+git clone <repository URL>
+cd <repository>
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10+ required
 pip install -r requirements.txt
 bash reproduce.sh              # full: verify inputs + unit tests + regenerate claims.json + SHA match
@@ -83,10 +99,11 @@ ordered probit, the OpenAI log-probability expected-notch estimator, the placebo
 coefficient, and the instruction contrasts — all with a firm-clustered, tier-stratified bootstrap.
 Full detail in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-## Data availability (FRL / Elsevier)
+## Data availability (Economics Letters / Elsevier)
 
-FRL expects research materials to be deposited and **cited/linked** from the article. This artifact
-uses **Zenodo** as the citable archive; GitHub is the working copy.
+EL applies Elsevier's research-data **Option C**: deposit the data in a repository, and cite
+and link it from the article. This artifact uses **Zenodo** as the citable archive; GitHub is
+the working copy.
 
 | | |
 |--|--|
@@ -102,19 +119,27 @@ pre-registration. License: MIT (code) + CC-BY-4.0 (data/text).
 
 ## Manuscript
 
+The submission lives in [`EL/`](EL/) and is self-contained: it reads this repository's frozen
+captures and `claims_revision.json` read-only and writes nothing outside its own folder.
+
 | File | Role |
 |------|------|
-| [`paper/src/manuscript.tex`](paper/src/manuscript.tex) | Elsevier CAS letter (source) |
-| [`paper/out/manuscript.pdf`](paper/out/manuscript.pdf) | Typeset reading PDF |
-| [`paper/out/manuscript.docx`](paper/out/manuscript.docx) | Editable Word version |
-| [`paper/out/highlights.docx`](paper/out/highlights.docx) | FRL highlights (5 bullets, ≤ 85 characters) |
-| [`paper/src/refs.bib`](paper/src/refs.bib) | 29 references (5 in *Finance Research Letters*) |
-| [`paper/out/manuscript_tracked.pdf`](paper/out/manuscript_tracked.pdf) | Tracked-changes PDF against the submitted version |
-| [`paper/out/manuscript_anonymous.pdf`](paper/out/manuscript_anonymous.pdf) | Double-blind PDF |
-| [`paper/out/FRL-Response-to-Reviewers.pdf`](paper/out/FRL-Response-to-Reviewers.pdf) | Point-by-point response |
+| [`EL/src/manuscript.tex`](EL/src/manuscript.tex) | Elsevier `elsarticle` letter (source) |
+| [`EL/out/manuscript.pdf`](EL/out/manuscript.pdf) | Typeset reading PDF |
+| [`EL/out/highlights.docx`](EL/out/highlights.docx) | Highlights, the editable file EL requires |
+| [`EL/out/title_page.pdf`](EL/out/title_page.pdf) | Separate title page |
+| [`EL/src/refs.bib`](EL/src/refs.bib) | bibliography |
+| [`EL/submission/`](EL/submission/) | exactly the files to upload, with `UPLOAD_THESE.md` |
+| [`EL/README.md`](EL/README.md) | compliance, gates, layout and open items |
 
-**Before submitting:** run `bash paper/tools/build_all.sh`, which rebuilds every deliverable above
-and runs the staleness, word-count, number-binding, table and locator gates in one pass.
+**Before submitting:** `bash EL/tools/build.sh` rebuilds every deliverable and runs all four
+gates (word and format caps, number binding, table re-derivation, margins), then
+`python EL/tools/make_submission.py` assembles `EL/submission/`. The build exits non-zero if
+any gate fails.
+
+There is **no anonymised manuscript and no tracked-changes copy**. EL runs a *single*
+anonymized review, so there is nothing to blind; and the previous submission's tracked copy
+is what the rejecting editor read. See `EL/notes/frl_history/`.
 
 ## Repository layout
 
@@ -128,7 +153,6 @@ config/                      schema + models.yaml, grid.yaml, firms.yaml, loader
 capture/                     live-capture pipeline (build_firms, agent, orchestrator, ledger, freeze)
 analysis/                    ratings, cyclicality, probit, stats, capital, run.py -> claims.json
   make_tables.py             claims.json -> results/tables (CSV + LaTeX)
-  make_figures.py            claims.json -> paper/src/figures (7-model forest + gradient)
 pilot/                       verdict.py -> PILOT_VERDICT.md
 
 data/
@@ -137,17 +161,22 @@ data/
   frozen/                    per-capture SHA-256 freeze receipts
 manifest/                    config hash, firm fingerprints, probe receipts, ledgers
 results/                     regenerable outputs (tables, reviewer diagnostics)
-paper/
-  src/                       manuscript sources only — .tex, .bib, class files, tables, figures
-  out/                       every generated deliverable — PDFs and Word files, nothing else
-  tools/                     build.sh, build_tracked.sh, build_response.py and the checkers
-  reviews/                   the referee reports
+EL/                          the Economics Letters submission, self-contained
+  src/                       manuscript sources — .tex, .bib, tables, figures
+  out/                       generated deliverables — PDFs and the highlights .docx
+  submission/                exactly the files to upload (UPLOAD_THESE.md lists them)
+  analysis/                  the benchmark, mechanism and capital estimands -> EL/results/
+  results/                   warranted.json, mechanism.json, capital_v2.json
+  tools/                     build.sh and the four gates
+  notes/                     compliance audit, word budget, and the FRL history
 
 PREREGISTRATION.md           frozen day-1 contract (estimands, battery, gate, stopping rules)
 PREREGISTRATION.freeze.txt   SHA-256 freeze of the contract
 PREREGISTRATION_AMENDMENTS.md post-freeze changes (8 amendments: v_stable arm, Grok drop,
                              title, frontier probe + grids, OFAT decomposition, real-fundamentals
-                             and replication-stability arms, configuration hash)
+                             and replication-stability arms, configuration hash). The benchmark,
+                             rationale and two-mandate capital analyses added for EL are
+                             post-hoc and are labelled as such in the manuscript.
 docs/                        ARCHITECTURE · RUNBOOK · DECISIONS · REVIEW_DIAGNOSTICS
 ```
 

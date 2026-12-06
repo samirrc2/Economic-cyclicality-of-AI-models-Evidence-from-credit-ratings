@@ -1,0 +1,21 @@
+\begin{table}[t]\centering\small
+\caption{Additional measures of cyclical behaviour, terse framing.}
+\label{tab:secondary}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Swing & D:U & Noise SD & $\beta$ real & $\delta_{\mathrm{epoch}}$ \\
+\midrule
+Gemini Pro & 0.72 & 2.3 & 0.080 & \textemdash & \textemdash \\
+GPT-6 Astra & 0.87 & 4.8 & 0.067 & 0.151 & \textemdash \\
+Gemini Flash & 0.96 & 4.0 & 0.020 & 0.094 & $-$0.037 \\
+Gemini Flash-Lite & 1.15 & 3.6 & 0.000 & \textemdash & \textemdash \\
+GPT-4o & 1.55 & 3.3 & 0.025 & 0.407 & +0.002 \\
+GPT-4.1-mini & 1.94 & 3.9 & 0.086 & \textemdash & $-$0.021 \\
+GPT-4o-mini & 3.18 & 2.6 & 0.072 & 0.814 & $-$0.028 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} \textbf{Swing} $=$ measured boom$\to$severe-recession notches. It is not $4\beta$: the endpoint ratio runs $3.96$--$4.39$ across models, and that spread is curvature the fitted slope discards. \textbf{D:U} $=$ the ratio of the downside half-slope (neutral$\to$severe recession) to the upside half-slope (boom$\to$neutral); every interval excludes one, but they overlap across models and so order no two of them. Fig.~\ref{fig:asym} plots both half-slopes with their intervals. \textbf{Noise SD} $=$ mean within-cell notch standard deviation across replicate seeds; Gemini Flash-Lite's $0.000$ is exact, not rounded. \textbf{$\beta$ real} $=$ the same coefficient on the real-fundamentals battery. \textbf{$\delta_{\mathrm{epoch}}$} $=$ the change in that coefficient when the same experimental condition was repeated 2.5 months later, a measure of drift across evaluated model versions. It is distinct from $\Delta\beta$ in Section~\ref{sec:benchmark}, which is the deviation from the benchmark rather than a change over time. \textemdash\ $=$ the model was not carried in that arm.
+\end{minipage}
+\end{table}
