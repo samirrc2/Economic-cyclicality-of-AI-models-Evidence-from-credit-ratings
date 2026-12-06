@@ -35,3 +35,21 @@
  showstringspaces=false,breakindent=0pt,postbreak=}
 
 \graphicspath{{figures/}}
+
+% hyperref last: it redefines \url, \ref and the citation commands, so anything that wants
+% to influence those has to be loaded before it. Without it nothing in the PDF is
+% clickable -- the url package above only breaks long URLs across lines, it creates no
+% links -- and both documents were built with zero link annotations.
+%
+% breaklinks is required because the link targets here include 100-character
+% press-release URLs that must wrap; a link that cannot break forces the line to overrun.
+% hidelinks is deliberate: Elsevier typesets from the source and applies its own link
+% styling, and coloured boxes in a submitted PDF read as an authoring artefact. The links
+% work, they are simply not tinted -- verified by counting link annotations in the built
+% PDF, not by assuming.
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+% hyperref installs its own url driver, which drops the break set configured above, so the
+% breaks are re-applied here rather than silently lost.
+\def\UrlBreaks{\do\/\do-\do.\do_\do?\do\&\do\=\do\#\do:\do\~\do\%}
+\Urlmuskip=0mu plus 3mu\relax
+
