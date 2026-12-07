@@ -17,6 +17,9 @@ WHAT EL ASKS FOR, AND WHY EACH FILE IS HERE
                                               acceptable, so the .docx is the upload and the
                                               PDF is omitted here on purpose
   Figure_1.pdf, Figure_2.pdf                 "submit each image as a separate file"
+  declarations.docx                          competing interest, funding and generative-AI
+                                              declarations as a separate item, editable.
+                                              Generated from the manuscript's own sections
   cover_letter.pdf                           conventional, and carries the disclosure
 
 WHAT IS DELIBERATELY ABSENT
@@ -52,6 +55,8 @@ FILES = [
     (OUT / "manuscript.pdf", "manuscript.pdf", "reading copy for review"),
     (OUT / "title_page.pdf", "title_page.pdf", "EL requires a separate title page"),
     (OUT / "highlights.docx", "highlights.docx", "EL requires an EDITABLE highlights file"),
+    (OUT / "declarations.docx", "declarations.docx",
+     "declarations as a separate submission item, generated from the manuscript's own"),
     (OUT / "cover_letter.pdf", "cover_letter.pdf", "cover letter"),
     (SRC / "figures" / "Figure_1.pdf", "Figure_1.pdf", "artwork, separate file"),
     (SRC / "figures" / "Figure_2.pdf", "Figure_2.pdf", "artwork, separate file"),

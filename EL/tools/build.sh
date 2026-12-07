@@ -3,7 +3,8 @@
 #
 #   bash EL/tools/build.sh
 #
-# Writes to EL/out/: manuscript.pdf, title_page.pdf, highlights.pdf, cover_letter.pdf.
+# Writes to EL/out/: manuscript.pdf, title_page.pdf, highlights.pdf, cover_letter.pdf,
+# highlights.docx, declarations.docx.
 # Sources stay in EL/src/ -- same split as paper/src and paper/out.
 #
 # Exits non-zero if the EL caps are breached (2,000 words main text, 100-word abstract,
@@ -65,6 +66,11 @@ mv -f "$OUT/highlights_doc.pdf" "$OUT/highlights.pdf" 2>/dev/null || true
 
 echo "[el] editable highlights (EL requires an editable file, not a PDF)"
 "$PY_BIN" "$EL/tools/make_highlights_docx.py"
+
+# Editorial Manager asks for the declarations as a separate submission item. Generated
+# from the manuscript's own declaration sections so the two cannot disagree.
+echo "[el] editable declarations"
+"$PY_BIN" "$EL/tools/make_declarations_docx.py"
 
 echo "[el] compliance gate"
 echo "[el] title consistency (every copy must match the manuscript)"
